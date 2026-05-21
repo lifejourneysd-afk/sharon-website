@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shu (Sharon) Da — Psychotherapist. Compassionate, evidence-informed mental health care." />
+  <title>Shu (Sharon) Da — Psychotherapist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf6f0',
+            sand: '#f3ebe2',
+            parchment: '#e8dfd4',
+            clay: '#c4b8aa',
+            terracotta: '#6b5344',
+            terracottaDark: '#574436',
+            sage: '#6d6256',
+            sageDark: '#5a5048',
+            ink: '#2e2a26',
+            inkMuted: '#7a6f64',
+            success: '#6b6558',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: {
+            content: '64rem',
+          },
+          boxShadow: {
+            soft: '0 4px 24px rgba(107, 83, 68, 0.07), 0 1px 3px rgba(107, 83, 68, 0.04)',
+            lift: '0 12px 40px rgba(107, 83, 68, 0.11), 0 4px 12px rgba(107, 83, 68, 0.05)',
+            photo: '0 16px 40px rgba(107, 83, 68, 0.14), 0 6px 16px rgba(87, 68, 54, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html[lang="zh"] body { font-family: "Noto Sans SC", "DM Sans", sans-serif; }
+    html[lang="zh"] .font-display { font-family: "Noto Sans SC", "Cormorant Garamond", serif; font-weight: 500; }
+    .font-display { letter-spacing: -0.01em; }
+    .section-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; }
+    html[lang="zh"] .section-eyebrow { text-transform: none; letter-spacing: 0.05em; }
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .soft-card {
+      background: rgba(252, 248, 242, 0.9);
+      border: 1px solid rgba(232, 223, 212, 0.65);
+      box-shadow: 0 4px 24px rgba(107, 83, 68, 0.07), 0 1px 3px rgba(107, 83, 68, 0.04);
+    }
+    .soft-card:hover {
+      box-shadow: 0 12px 40px rgba(107, 83, 68, 0.1), 0 4px 12px rgba(107, 83, 68, 0.05);
+    }
+    .profile-photo {
+      object-position: center 4%;
+      transform: scale(1.58);
+      transform-origin: center 4%;
+    }
+    .profile-photo--about {
+      object-position: center 14%;
+      transform: scale(1.4);
+      transform-origin: center 14%;
+    }
+    .about-prose {
+      font-size: 0.9375rem;
+      line-height: 1.72;
+    }
+    @media (min-width: 640px) {
+      .about-prose { font-size: 1rem; line-height: 1.75; }
+    }
+    /* English: larger video; Chinese: slightly larger video (media row top-aligned via lg:items-start) */
+    html[lang="en"] #about-video .about-video-slot {
+      height: 22.5rem;
+    }
+    .about-p2-cont { display: none; }
+    html[lang="en"] .about-p2-cont { display: block; }
+    @media (min-width: 1024px) {
+      html[lang="en"] .about-media-row {
+        grid-template-columns: 15rem 17.5rem minmax(16rem, 1.35fr);
+      }
+      html[lang="zh-Hans"] #about-video .about-video-slot,
+      html[lang="zh"] #about-video .about-video-slot {
+        height: 18.75rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-terracotta/20">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md shadow-[0_1px_0_rgba(232,223,212,0.8)]">
+    <nav class="max-w-content mx-auto px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
+      <a href="#" class="font-display text-xl font-medium text-ink hover:text-terracotta transition-colors shrink-0">
+        Shu Da
+      </a>
+      <ul class="hidden sm:flex items-center gap-9 text-sm text-inkMuted">
+        <li><a href="#about" data-i18n="nav.about" class="hover:text-sageDark transition-colors">About</a></li>
+        <li><a href="#services" data-i18n="nav.services" class="hover:text-sageDark transition-colors">Services</a></li>
+        <li><a href="#projects" data-i18n="nav.projects" class="hover:text-sageDark transition-colors">Projects</a></li>
+        <li><a href="#contact" data-i18n="nav.contact" class="hover:text-sageDark transition-colors">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3 ml-auto sm:ml-0">
+        <button
+          type="button"
+          id="lang-btn"
+          class="inline-flex items-center justify-center min-w-[3rem] px-3 py-1.5 rounded-full border border-parchment/80 bg-sand/50 text-sm text-inkMuted hover:text-ink hover:border-clay/60 transition-colors"
+          aria-label="Switch to Chinese"
+        >中文</button>
+        <a href="#contact" data-i18n="nav.cta" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark shadow-soft transition-all">
+          Get in touch
+        </a>
+        <button type="button" id="menu-btn" class="sm:hidden p-2 -mr-2 text-inkMuted hover:text-ink" data-i18n-aria="nav.menuOpen" aria-label="Open menu" aria-expanded="false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-parchment/50 bg-cream/95 backdrop-blur-md px-6 py-4 shadow-soft">
+      <ul class="flex flex-col gap-3 text-sm text-inkMuted">
+        <li><a href="#about" data-i18n="nav.about" class="block py-1 hover:text-sageDark">About</a></li>
+        <li><a href="#services" data-i18n="nav.services" class="block py-1 hover:text-sageDark">Services</a></li>
+        <li><a href="#projects" data-i18n="nav.projects" class="block py-1 hover:text-sageDark">Projects</a></li>
+        <li><a href="#contact" data-i18n="nav.contact" class="block py-1 hover:text-sageDark">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="relative min-h-screen flex items-center pt-32 pb-28 lg:pb-36 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="ambient-glow top-[-10%] right-[-5%] w-[min(520px,80vw)] h-[min(520px,80vw)] bg-terracotta/12"></div>
+        <div class="ambient-glow bottom-[5%] left-[-10%] w-[min(400px,70vw)] h-[min(400px,70vw)] bg-clay/25"></div>
+        <div class="ambient-glow top-[40%] left-[30%] w-64 h-64 bg-parchment/50"></div>
+      </div>
+
+      <div class="relative max-w-content mx-auto px-6 lg:px-10 w-full">
+        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand/80 text-sageDark text-xs font-medium section-eyebrow mb-8 lg:mb-10">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          <span data-i18n="hero.badge">Psychotherapist</span>
+        </p>
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+          <div>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.08] text-ink mb-7 lg:mb-9">
+              Shu <span class="text-inkMuted italic font-normal">(Sharon)</span> Da
+            </h1>
+            <p data-i18n="hero.intro" class="text-lg sm:text-xl text-inkMuted leading-relaxed mb-10 lg:mb-12 max-w-lg">
+              Creating a calm, confidential space where you can explore what matters — with warmth, clarity, and care grounded in evidence-based practice.
+            </p>
+            <div class="flex flex-wrap gap-4 mb-14 lg:mb-16">
+              <a href="#contact" data-i18n="hero.cta1" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark shadow-soft transition-all">
+                Book a consultation
+                <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#services" data-i18n="hero.cta2" class="inline-flex items-center px-6 py-3 rounded-full border border-parchment bg-cream/60 text-ink text-sm font-medium hover:bg-sand/80 hover:border-clay/50 transition-all">
+                View services
+              </a>
+            </div>
+            <div class="flex flex-wrap gap-x-10 gap-y-6 pt-8 border-t border-parchment/60">
+              <div>
+                <p data-i18n="hero.s1.title" class="font-display text-xl text-terracotta mb-0.5">Individual</p>
+                <p data-i18n="hero.s1.desc" class="text-sm text-inkMuted">One-to-one therapy</p>
+              </div>
+              <div>
+                <p data-i18n="hero.s2.title" class="font-display text-xl text-terracotta mb-0.5">Couples</p>
+                <p data-i18n="hero.s2.desc" class="text-sm text-inkMuted">Relationship support</p>
+              </div>
+              <div>
+                <p data-i18n="hero.s3.title" class="font-display text-xl text-terracotta mb-0.5">Groups</p>
+                <p data-i18n="hero.s3.desc" class="text-sm text-inkMuted">Facilitated workshops</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="flex flex-col items-center lg:items-end order-first lg:order-last mb-10 lg:mb-0 lg:self-start">
+            <div class="relative w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px]">
+              <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-sand shadow-photo ring-1 ring-parchment/50">
+                <img
+                  src="images/profile.png"
+                  data-i18n-alt="profile.alt"
+                  alt="Portrait of Shu (Sharon) Da, psychotherapist"
+                  width="340"
+                  height="425"
+                  class="profile-photo w-full h-full object-cover"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <blockquote id="hero-quote" class="mt-7 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px] font-display text-sm sm:text-base text-inkMuted/90 leading-relaxed italic text-center lg:text-right whitespace-pre-line">“I celebrate myself, and sing myself,
+And what I assume you shall assume,
+For every atom belonging to me as good belongs to you.”</blockquote>
+            <blockquote id="hero-quote-zh" class="hidden mt-7 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px] font-display text-base text-inkMuted/90 leading-relaxed italic text-center lg:text-right">——“应无所住，而生其心。”</blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="relative py-28 sm:py-36 lg:py-44 bg-sand/70 overflow-hidden">
+      <div class="absolute top-1/2 right-0 w-80 h-80 ambient-glow bg-terracotta/8 translate-x-1/3" aria-hidden="true"></div>
+      <div class="relative max-w-content mx-auto px-6 lg:px-10">
+        <div class="flex flex-col gap-8 lg:gap-5 min-w-0">
+          <header class="min-w-0">
+            <p data-i18n="nav.about" class="section-eyebrow text-xs font-medium text-sageDark mb-4 lg:mb-5">About</p>
+            <h2 data-i18n="about.title" class="font-display text-4xl sm:text-5xl font-medium text-ink">About me</h2>
+          </header>
+
+          <div class="about-media-row grid grid-cols-1 lg:grid-cols-[15rem_17.5rem_minmax(0,1fr)] gap-6 lg:gap-5 lg:items-start">
+            <!-- Photo -->
+            <figure class="hidden lg:block shrink-0">
+              <div class="w-[240px] aspect-square rounded-2xl overflow-hidden bg-cream shadow-soft ring-1 ring-parchment/50">
+                <img
+                  src="images/profile-about.png"
+                  data-i18n-alt="profile.alt"
+                  alt="Portrait of Shu (Sharon) Da, psychotherapist"
+                  width="240"
+                  height="240"
+                  class="profile-photo profile-photo--about w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption data-i18n="about.credential" class="mt-3 w-[240px] text-center text-xs sm:text-sm text-inkMuted leading-snug whitespace-pre-line">
+                Registered Psychotherapist (Qualifying)
+              </figcaption>
+            </figure>
+
+            <!-- Info cards -->
+            <aside class="flex flex-col gap-2 min-w-0 w-full lg:w-[17.5rem] lg:shrink-0 self-start">
+              <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
+                <p class="mb-1 leading-none">
+                  <span class="font-display text-3xl text-sageDark">4</span>
+                  <span data-i18n="about.yearsInline" class="font-display text-lg text-terracotta ml-1">Years</span>
+                </p>
+                <p data-i18n="about.yearsSub" class="text-xs text-inkMuted leading-snug">Cross-cultural clinical experience</p>
+              </div>
+              <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
+                <p data-i18n="about.degree" class="font-display text-base text-ink mb-1 leading-snug">Master of Arts in Counselling Psychology</p>
+                <p data-i18n="about.degreeSub" class="text-xs text-inkMuted">Clinical psychology</p>
+              </div>
+              <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
+                <p data-i18n="about.focus" class="text-xs font-medium text-ink mb-2">Areas of focus</p>
+                <div class="flex flex-wrap gap-1">
+                  <span data-i18n="tag.anxiety" class="px-2 py-0.5 rounded-full bg-sand text-[11px] text-inkMuted">Anxiety</span>
+                  <span data-i18n="tag.depression" class="px-2 py-0.5 rounded-full bg-sand text-[11px] text-inkMuted">Depression</span>
+                  <span data-i18n="tag.trauma" class="px-2 py-0.5 rounded-full bg-sand text-[11px] text-inkMuted">Trauma</span>
+                  <span data-i18n="tag.relationships" class="px-2 py-0.5 rounded-full bg-sand text-[11px] text-inkMuted">Relationships</span>
+                  <span data-i18n="tag.burnout" class="px-2 py-0.5 rounded-full bg-sand text-[11px] text-inkMuted">Burnout</span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Video: right of info cards — replace inner content when ready -->
+            <div id="about-video" class="hidden lg:block min-w-0 w-full" aria-label="Video placeholder">
+              <div class="about-video-slot w-full h-[240px] rounded-xl bg-cream/90 border border-dashed border-parchment/80 ring-1 ring-parchment/30 flex flex-col items-center justify-center gap-2 px-4 shadow-soft">
+                <span class="w-10 h-10 rounded-full bg-sand flex items-center justify-center text-sageDark" aria-hidden="true">
+                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <p data-i18n="about.videoPlaceholder" class="text-xs text-inkMuted text-center leading-snug">Video coming soon</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video on mobile -->
+          <div id="about-video-mobile" class="lg:hidden about-video-slot w-full" aria-label="Video placeholder">
+            <div class="aspect-video rounded-xl bg-cream/90 border border-dashed border-parchment/80 ring-1 ring-parchment/30 flex flex-col items-center justify-center gap-2 px-4 shadow-soft">
+              <span class="w-10 h-10 rounded-full bg-sand flex items-center justify-center text-sageDark" aria-hidden="true">
+                <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <p data-i18n="about.videoPlaceholder" class="text-xs text-inkMuted text-center leading-snug">Video coming soon</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-x-12 xl:gap-x-14 lg:items-end lg:pt-1">
+            <div class="about-prose text-inkMuted space-y-4 min-w-0">
+              <p data-i18n="about.p1">
+                As a bilingual therapist with cross-cultural clinical experience, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you're navigating stress, relationship challenges, health concerns, or questions of identity and belonging. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are tailored to your unique needs and goals, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.
+              </p>
+              <p data-i18n="about.p2">
+                I worked as a counsellor in China for over 3 years, assisting clients coping with depression, anxiety, trauma, OCD, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of emotional pain, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.
+              </p>
+            </div>
+
+            <div class="about-prose text-inkMuted space-y-4 min-w-0 pt-2 lg:pt-0 border-t border-parchment/50 lg:border-0">
+              <p data-i18n="about.p2continued" class="about-p2-cont">
+                I also have been counselling clients suffering from chronic diseases, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the connection between body and mind, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.
+              </p>
+              <p data-i18n="about.p3">
+                In the sessions, I would focus on getting to know you as a whole person—not just the difficulties you're facing. Clients describe me as warm, empathetic, and easy to talk to, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.
+              </p>
+              <p data-i18n="about.p4">
+                In my spare time, I enjoy outdoor activities with friends, such as hiking and kayaking. I also like reading books and visiting museums.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-28 sm:py-36 lg:py-44">
+      <div class="max-w-content mx-auto px-6 lg:px-10">
+        <div class="mb-16 lg:mb-24 max-w-2xl">
+          <p data-i18n="nav.services" class="section-eyebrow text-xs font-medium text-sageDark mb-5">Services</p>
+          <h2 data-i18n="svc.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Services</h2>
+          <p data-i18n="svc.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Individual, couples, and group therapy — offered in person or by telehealth (phone or video). Sessions are confidential, collaborative, and tailored to your goals.
+          </p>
+        </div>
+
+        <div class="mb-16 lg:mb-24">
+          <h3 data-i18n="svc.types.title" class="font-display text-2xl sm:text-3xl font-medium text-ink mb-8">What I offer</h3>
+          <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+            <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.individual.title" class="font-display text-xl text-terracotta mb-3">Individual therapy</h4>
+              <p data-i18n="svc.individual.desc" class="text-sm text-inkMuted leading-relaxed mb-4">One-to-one support for anxiety, depression, trauma, life transitions, burnout, and more.</p>
+              <p data-i18n="svc.individual.meta" class="text-xs text-sageDark font-medium">50 minutes · In-person or telehealth</p>
+            </div>
+            <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.couples.title" class="font-display text-xl text-terracotta mb-3">Couples therapy</h4>
+              <p data-i18n="svc.couples.desc" class="text-sm text-inkMuted leading-relaxed mb-4">A shared space to improve communication, rebuild trust, and navigate conflict together.</p>
+              <p data-i18n="svc.couples.meta" class="text-xs text-sageDark font-medium">60 minutes · In-person or telehealth</p>
+            </div>
+            <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.groups.title" class="font-display text-xl text-terracotta mb-3">Group workshops</h4>
+              <p data-i18n="svc.groups.desc" class="text-sm text-inkMuted leading-relaxed mb-4">Facilitated groups on selected topics — a supportive setting to learn and connect with others.</p>
+              <p data-i18n="svc.groups.meta" class="text-xs text-sageDark font-medium">Rates vary by project · Inquire for details</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-16 lg:mb-24">
+          <h3 data-i18n="svc.approaches.title" class="font-display text-2xl sm:text-3xl font-medium text-ink mb-8">Approaches I use</h3>
+          <div class="grid sm:grid-cols-2 gap-5 lg:gap-6">
+            <div class="soft-card p-6 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.approach1.title" class="text-sm font-medium text-sageDark mb-2">CBT (ACT &amp; DBT)</h4>
+              <p data-i18n="svc.approach1.desc" class="text-sm text-inkMuted leading-relaxed">My primary approach — Cognitive Behavioral Therapy, incorporating techniques from Acceptance and Commitment Therapy (ACT) and Dialectical Behavior Therapy (DBT) to build skills and shift unhelpful patterns.</p>
+            </div>
+            <div class="soft-card p-6 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.approach2.title" class="text-sm font-medium text-sageDark mb-2">Somatic &amp; mindfulness</h4>
+              <p data-i18n="svc.approach2.desc" class="text-sm text-inkMuted leading-relaxed">Body-based awareness and mindfulness practices to help you regulate emotion, stay present, and reconnect with yourself.</p>
+            </div>
+            <div class="soft-card p-6 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.approach3.title" class="text-sm font-medium text-sageDark mb-2">CPT &amp; IFS (trauma)</h4>
+              <p data-i18n="svc.approach3.desc" class="text-sm text-inkMuted leading-relaxed">For trauma treatment, I utilize Cognitive Processing Therapy (CPT) and Internal Family Systems (IFS) — evidence-based approaches that honor your pace and inner experience.</p>
+            </div>
+            <div class="soft-card p-6 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.approach4.title" class="text-sm font-medium text-sageDark mb-2">Cross-cultural practice</h4>
+              <p data-i18n="svc.approach4.desc" class="text-sm text-inkMuted leading-relaxed">Attuned to identity, language, migration, and the lived experience of navigating more than one culture.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-lg">
+          <h3 data-i18n="svc.rates.title" class="font-display text-2xl sm:text-3xl font-medium text-ink mb-4">Rates</h3>
+          <p data-i18n="svc.rates.note" class="text-sm text-inkMuted leading-relaxed mb-6">
+            Receipts are provided for insurance reimbursement where your plan allows. Please reach out to discuss fees or accessibility.
+          </p>
+          <div class="soft-card rounded-2xl overflow-hidden divide-y divide-parchment/50">
+            <div class="flex items-center justify-between gap-4 px-6 py-5">
+              <span data-i18n="svc.rate.individual" class="text-sm text-ink">Individual session (50 minutes)</span>
+              <span data-i18n="svc.rate.individual.price" class="font-display text-xl text-terracotta shrink-0">$160</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-6 py-5">
+              <span data-i18n="svc.rate.couples" class="text-sm text-ink">Couples session (60 minutes)</span>
+              <span data-i18n="svc.rate.couples.price" class="font-display text-xl text-terracotta shrink-0">$200</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-6 py-5">
+              <span data-i18n="svc.rate.group" class="text-sm text-ink">Group workshop</span>
+              <span data-i18n="svc.rate.group.price" class="text-sm text-inkMuted shrink-0 text-right">Varies by project</span>
+            </div>
+            <div class="px-6 py-5 bg-sand/50">
+              <p data-i18n="svc.rate.sliding" class="text-sm text-inkMuted leading-relaxed">Sliding-scale spots may be available for those who qualify — please inquire via email or the contact form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="relative py-28 sm:py-36 lg:py-44 bg-sand/70 overflow-hidden">
+      <div class="absolute bottom-0 left-1/4 w-96 h-96 ambient-glow bg-clay/20" aria-hidden="true"></div>
+      <div class="relative max-w-content mx-auto px-6 lg:px-10">
+        <div class="mb-14 lg:mb-20 max-w-xl">
+          <p data-i18n="nav.projects" class="section-eyebrow text-xs font-medium text-sageDark mb-5">Projects</p>
+          <h2 data-i18n="projects.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Projects</h2>
+          <p data-i18n="projects.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Resources, podcasts, research, and a newsletter — more coming as this site grows.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-4xl">
+
+          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
+            <span data-i18n="card1.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Resources</span>
+            <h3 data-i18n="card1.title" class="font-display text-xl text-ink mb-3">Resources</h3>
+            <p data-i18n="card1.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Guides and tools to support you between sessions.</p>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+          </article>
+
+          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
+            <span data-i18n="card2.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Podcasts</span>
+            <h3 data-i18n="card2.title" class="font-display text-xl text-ink mb-3">Podcasts</h3>
+            <p data-i18n="card2.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Conversations on mental health and intentional living.</p>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+          </article>
+
+          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
+            <span data-i18n="card3.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Research</span>
+            <h3 data-i18n="card3.title" class="font-display text-xl text-ink mb-3">Research</h3>
+            <p data-i18n="card3.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Insights from ongoing clinical and academic work.</p>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+          </article>
+
+          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
+            <span data-i18n="card4.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Newsletter</span>
+            <h3 data-i18n="card4.title" class="font-display text-xl text-ink mb-3">Newsletter</h3>
+            <p data-i18n="card4.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Thoughtful notes on wellbeing, rest, and self-compassion.</p>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-28 sm:py-36 lg:py-44">
+      <div class="max-w-content mx-auto px-6 lg:px-10">
+        <div class="max-w-xl mb-14 lg:mb-20">
+          <p data-i18n="nav.contact" class="section-eyebrow text-xs font-medium text-sageDark mb-5">Contact</p>
+          <h2 data-i18n="contact.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Get in touch</h2>
+          <p data-i18n="contact.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Whether you are ready to begin therapy or simply have a question, I would love to hear from you. I typically respond within two business days.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          <div class="lg:col-span-2 space-y-8">
+            <a href="mailto:therapist.shda@gmail.com" class="soft-card block p-6 rounded-2xl group transition-shadow duration-300">
+              <p data-i18n="contact.emailLabel" class="text-sm font-medium text-ink mb-1 group-hover:text-terracotta transition-colors">Email</p>
+              <p class="text-sm text-terracotta group-hover:text-sageDark transition-colors">therapist.shda@gmail.com</p>
+            </a>
+            <div class="soft-card p-6 rounded-2xl">
+              <p data-i18n="contact.locationLabel" class="text-sm font-medium text-ink mb-1">Location</p>
+              <p data-i18n="contact.locationDesc" class="text-sm text-inkMuted leading-relaxed">In-person &amp; telehealth (phone or video) sessions available</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-3 soft-card p-7 sm:p-9 rounded-2xl space-y-5" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="2e3354a6-a9df-4547-a21e-a8a0cbdcdcd9" />
+            <input type="hidden" name="subject" value="New message from Shu Da website" />
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+            <div>
+              <label for="name" data-i18n="form.name" class="block text-sm font-medium text-ink mb-1.5">Name</label>
+              <input type="text" id="name" name="name" required data-i18n-placeholder="form.namePlaceholder" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-parchment/80 bg-cream text-ink placeholder:text-inkMuted/50 focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta/40 transition-shadow" />
+            </div>
+            <div>
+              <label for="email" data-i18n="form.email" class="block text-sm font-medium text-ink mb-1.5">Email</label>
+              <input type="email" id="email" name="email" required data-i18n-placeholder="form.emailPlaceholder" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-parchment/80 bg-cream text-ink placeholder:text-inkMuted/50 focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta/40 transition-shadow" />
+            </div>
+            <div>
+              <label for="message" data-i18n="form.message" class="block text-sm font-medium text-ink mb-1.5">Message</label>
+              <textarea id="message" name="message" rows="4" required data-i18n-placeholder="form.messagePlaceholder" placeholder="How can I help?" class="w-full px-4 py-2.5 rounded-xl border border-parchment/80 bg-cream text-ink placeholder:text-inkMuted/50 focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta/40 transition-shadow resize-y"></textarea>
+            </div>
+            <p id="form-status" class="hidden text-sm" role="status" aria-live="polite"></p>
+            <button type="submit" id="form-submit" data-i18n="form.submit" class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark shadow-soft transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+              Send message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-10 border-t border-parchment/50 bg-sand/40">
+    <div class="max-w-content mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
+      <p class="font-display text-lg text-ink">Shu (Sharon) Da</p>
+      <p>&copy; <span id="year"></span> <span data-i18n="footer.rights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const translations = {
+      en: {
+        'meta.title': 'Shu (Sharon) Da — Psychotherapist',
+        'meta.description': 'Shu (Sharon) Da — Psychotherapist. Compassionate, evidence-informed mental health care.',
+        'nav.about': 'About',
+        'nav.services': 'Services',
+        'nav.projects': 'Projects',
+        'nav.contact': 'Contact',
+        'nav.cta': 'Get in touch',
+        'nav.menuOpen': 'Open menu',
+        'nav.switchZh': 'Switch to Chinese',
+        'nav.switchEn': 'Switch to English',
+        'profile.alt': 'Portrait of Shu (Sharon) Da, psychotherapist',
+        'hero.badge': 'Psychotherapist',
+        'hero.intro': 'Creating a calm, confidential space where you can explore what matters — with warmth, clarity, and care grounded in evidence-based practice.',
+        'hero.cta1': 'Book a consultation',
+        'hero.cta2': 'View services',
+        'hero.s1.title': 'Individual',
+        'hero.s1.desc': 'One-to-one therapy',
+        'hero.s2.title': 'Couples',
+        'hero.s2.desc': 'Relationship support',
+        'hero.s3.title': 'Groups',
+        'hero.s3.desc': 'Facilitated workshops',
+        'about.title': 'About me',
+        'about.credential': 'Registered Psychotherapist (Qualifying)',
+        'about.videoPlaceholder': 'Video coming soon',
+        'about.p1': 'As a bilingual therapist with cross-cultural clinical experience, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you\'re navigating stress, relationship challenges, health concerns, or questions of identity and belonging. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are tailored to your unique needs and goals, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.',
+        'about.p2': 'I worked as a counsellor in China for over 3 years, assisting clients coping with depression, anxiety, trauma, OCD, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of emotional pain, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.',
+        'about.p2continued': 'I also have been counselling clients suffering from chronic diseases, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the connection between body and mind, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.',
+        'about.p3': 'In the sessions, I would focus on getting to know you as a whole person—not just the difficulties you\'re facing. Clients describe me as warm, empathetic, and easy to talk to, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.',
+        'about.p4': 'In my spare time, I enjoy outdoor activities with friends, such as hiking and kayaking. I also like reading books and visiting museums.',
+        'hero.artQuote': '“I celebrate myself, and sing myself,\nAnd what I assume you shall assume,\nFor every atom belonging to me as good belongs to you.”',
+        'about.yearsInline': 'Years',
+        'about.yearsSub': 'Cross-cultural clinical experience',
+        'about.degree': 'Master of Arts in Counselling Psychology',
+        'about.degreeSub': 'Clinical psychology',
+        'about.focus': 'Areas of focus',
+        'tag.anxiety': 'Anxiety',
+        'tag.depression': 'Depression',
+        'tag.trauma': 'Trauma',
+        'tag.relationships': 'Relationships',
+        'tag.burnout': 'Burnout',
+        'svc.title': 'Services',
+        'svc.desc': 'Individual, couples, and group therapy — offered in person or by telehealth (phone or video). Sessions are confidential, collaborative, and tailored to your goals.',
+        'svc.types.title': 'What I offer',
+        'svc.individual.title': 'Individual therapy',
+        'svc.individual.desc': 'One-to-one support for anxiety, depression, trauma, life transitions, burnout, and more.',
+        'svc.individual.meta': '50 minutes · In-person or telehealth',
+        'svc.couples.title': 'Couples therapy',
+        'svc.couples.desc': 'A shared space to improve communication, rebuild trust, and navigate conflict together.',
+        'svc.groups.title': 'Group workshops',
+        'svc.groups.desc': 'Facilitated groups on selected topics — a supportive setting to learn and connect with others.',
+        'svc.groups.meta': 'Rates vary by project · Inquire for details',
+        'svc.approaches.title': 'Approaches I use',
+        'svc.approach1.title': 'CBT (ACT & DBT)',
+        'svc.approach1.desc': 'My primary approach — Cognitive Behavioral Therapy, incorporating techniques from Acceptance and Commitment Therapy (ACT) and Dialectical Behavior Therapy (DBT) to build skills and shift unhelpful patterns.',
+        'svc.approach2.title': 'Somatic & mindfulness',
+        'svc.approach2.desc': 'Body-based awareness and mindfulness practices to help you regulate emotion, stay present, and reconnect with yourself.',
+        'svc.approach3.title': 'CPT & IFS (trauma)',
+        'svc.approach3.desc': 'For trauma treatment, I utilize Cognitive Processing Therapy (CPT) and Internal Family Systems (IFS) — evidence-based approaches that honor your pace and inner experience.',
+        'svc.approach4.title': 'Cross-cultural practice',
+        'svc.approach4.desc': 'Attuned to identity, language, migration, and the lived experience of navigating more than one culture.',
+        'svc.rates.title': 'Rates',
+        'svc.rates.note': 'Receipts are provided for insurance reimbursement where your plan allows. Please reach out to discuss fees or accessibility.',
+        'svc.rate.individual': 'Individual session (50 minutes)',
+        'svc.rate.individual.price': '$160',
+        'svc.rate.couples': 'Couples session (60 minutes)',
+        'svc.rate.couples.price': '$200',
+        'svc.rate.group': 'Group workshop',
+        'svc.rate.group.price': 'Varies by project',
+        'svc.rate.sliding': 'Sliding-scale spots may be available for those who qualify — please inquire via email or the contact form.',
+        'svc.couples.meta': '60 minutes · In-person or telehealth',
+        'projects.title': 'Projects',
+        'projects.desc': 'Resources, podcasts, research, and a newsletter — more coming as this site grows.',
+        'card1.cat': 'Resources',
+        'card1.title': 'Resources',
+        'card1.desc': 'Guides and tools to support you between sessions.',
+        'card2.cat': 'Podcasts',
+        'card2.title': 'Podcasts',
+        'card2.desc': 'Conversations on mental health and intentional living.',
+        'card3.cat': 'Research',
+        'card3.title': 'Research',
+        'card3.desc': 'Insights from ongoing clinical and academic work.',
+        'card4.cat': 'Newsletter',
+        'card4.title': 'Newsletter',
+        'card4.desc': 'Thoughtful notes on wellbeing, rest, and self-compassion.',
+        'common.comingSoon': 'Coming soon',
+        'contact.title': 'Get in touch',
+        'contact.desc': 'Whether you are ready to begin therapy or simply have a question, I would love to hear from you. I typically respond within two business days.',
+        'contact.emailLabel': 'Email',
+        'contact.locationLabel': 'Location',
+        'contact.locationDesc': 'In-person & telehealth (phone or video) sessions available',
+        'form.name': 'Name',
+        'form.email': 'Email',
+        'form.message': 'Message',
+        'form.namePlaceholder': 'Your name',
+        'form.emailPlaceholder': 'you@example.com',
+        'form.messagePlaceholder': 'How can I help?',
+        'form.submit': 'Send message',
+        'form.sending': 'Sending…',
+        'form.success': 'Thank you — your message has been sent. I will get back to you soon.',
+        'form.error': 'Something went wrong. Please try again or email me directly at therapist.shda@gmail.com.',
+        'footer.rights': 'All rights reserved.',
+      },
+      zh: {
+        'meta.title': 'Shu (Sharon) Da — 心理咨询师',
+        'meta.description': '注册心理咨询师 Shu (Sharon) Da，提供个体、伴侣及团体心理咨询服务，遵循保密原则，采用有循证依据的干预方法。',
+        'nav.about': '关于',
+        'nav.services': '服务',
+        'nav.projects': '专业资源',
+        'nav.contact': '联系',
+        'nav.cta': '预约咨询',
+        'nav.menuOpen': '打开菜单',
+        'nav.switchZh': '中文',
+        'nav.switchEn': 'English',
+        'profile.alt': '心理咨询师 Shu (Sharon) Da 肖像',
+        'hero.badge': '心理咨询师',
+        'hero.intro': '为您提供安全、保密的心理咨询环境，围绕您关注的问题开展有循证依据的心理工作。我以清晰、尊重、合作的方式与您共同推进咨询进程。',
+        'hero.cta1': '预约咨询',
+        'hero.cta2': '查看服务',
+        'hero.artQuoteZh': '——“应无所住，而生其心。”',
+        'hero.s1.title': '个体咨询',
+        'hero.s1.desc': '一对一心理咨询',
+        'hero.s2.title': '伴侣咨询',
+        'hero.s2.desc': '伴侣/夫妻联合咨询',
+        'hero.s3.title': '团体辅导',
+        'hero.s3.desc': '结构化主题团体',
+        'about.title': '关于我',
+        'about.credential': '注册心理咨询师\n(Qualifying, 督导执业）',
+        'about.videoPlaceholder': '视频即将上线',
+        'about.p1': '作为一名华人女性治疗师，拥有两个国家的实际临床工作经验，我关注文化背景、身份认同、成长经历及社会环境如何影响一个人的情绪、人际关系与自我体验。在咨询中，我致力于建立一个尊重、稳定而不带评判的空间，使来访者能够更自由地探索自身经验与内在困惑。',
+        'about.p2': '在中国从事心理咨询相关工作期间，我曾长期协助来访者面对抑郁、焦虑、双相、创伤、强迫症及其他心理困扰。同时，我也持续为慢性疾病患者提供心理支持，陪伴他们应对疾病所带来的情绪压力、身份变化与生活挑战。这些经历加深了我对身心连结的理解，也让我更加关注人在长期困境中的适应、韧性与自我关怀。',
+        'about.p3': '我的工作以关系与整合取向为基础，结合认知行为疗法（CBT）、正念、家庭内在系统（IFS）及创伤治疗的不同流派和方法。相比于机械地套用单一流派，我会根据来访者的需求、节奏与目标调整咨询方式，协助来访者逐步理解自身模式、提升情绪调节能力，从而在生活中产生更稳定而持续的改变。',
+        'about.p4': '在咨询过程中，我关注的不仅是症状或问题本身，也包括一个人如何理解自己、与他人建立关系，以及如何与自己的情绪和经历共处。真实、开放与治疗关系本身更具意义，希望通过心理咨询帮助来访者逐渐获得理解、整合与成长。',
+        'about.yearsInline': '年',
+        'about.yearsSub': '跨文化临床经验',
+        'about.degree': '咨询心理学专业硕士（MA）',
+        'about.degreeSub': '咨询心理学专业',
+        'about.focus': '擅长方向',
+        'tag.anxiety': '焦虑',
+        'tag.depression': '抑郁',
+        'tag.trauma': '创伤',
+        'tag.relationships': '人际关系',
+        'tag.burnout': '职业倦怠',
+        'svc.title': '服务',
+        'svc.desc': '提供个体、伴侣及团体心理咨询；可安排面对面咨询，或通过视频、电话进行线上咨询。咨询过程遵循保密原则，在共同商定的目标下开展工作。',
+        'svc.types.title': '服务项目',
+        'svc.individual.title': '个体咨询',
+        'svc.individual.desc': '针对焦虑、抑郁、创伤、重大生活事件、职业倦怠等议题，提供一对一心理咨询。',
+        'svc.individual.meta': '50 分钟 · 面对面或线上',
+        'svc.couples.title': '伴侣咨询',
+        'svc.couples.desc': '面向伴侣/夫妻，围绕沟通、信任、冲突与亲密关系议题开展联合咨询。',
+        'svc.couples.meta': '60 分钟 · 面对面或线上',
+        'svc.groups.title': '团体辅导',
+        'svc.groups.desc': '围绕特定主题开展结构化团体辅导，在安全、尊重的氛围中促进学习与成员支持。',
+        'svc.groups.meta': '费用按项目核定 · 详情请咨询',
+        'svc.approaches.title': '理论取向与干预方法',
+        'svc.approach1.title': 'CBT（整合 ACT、DBT）',
+        'svc.approach1.desc': '以认知行为疗法（CBT）为主要干预框架，整合接纳与承诺疗法（ACT）、辩证行为疗法（DBT）的技术，协助您识别与调整不良认知与行为模式，提升心理应对技能。',
+        'svc.approach2.title': '躯体取向与正念',
+        'svc.approach2.desc': '结合躯体觉察与正念训练，协助情绪调节，增强当下觉察，促进身心整合。',
+        'svc.approach3.title': 'CPT 与 IFS（创伤议题）',
+        'svc.approach3.desc': '创伤相关议题可采用认知加工治疗（CPT）与内在家庭系统疗法（IFS），在确保安全与节制的原则下推进干预。',
+        'svc.approach4.title': '跨文化咨询',
+        'svc.approach4.desc': '关注您在跨文化背景下的身份认同、语言体验、移民与多元文化适应等相关议题。',
+        'svc.rates.title': '咨询费用',
+        'svc.rates.note': '每次咨询结束后可提供缴费凭证（收据），供您按保险计划规定申请理赔（如适用）。如需了解费用安排或经济方面的考量，请与我沟通。',
+        'svc.rate.individual': '个体咨询（50 分钟）',
+        'svc.rate.individual.price': '$160',
+        'svc.rate.couples': '伴侣咨询（60 分钟）',
+        'svc.rate.couples.price': '$200',
+        'svc.rate.group': '团体辅导',
+        'svc.rate.group.price': '按项目核定',
+        'svc.rate.sliding': '如符合条件可申请低价咨询名额，具体情况请通过电子邮件或填写联系表单。',
+        'projects.title': '专业资源',
+        'projects.desc': '本栏目将陆续发布专业资源、播客、研究与简报等内容，目前筹备中，敬请留意更新。',
+        'card1.cat': '专业资源',
+        'card1.title': '专业资源',
+        'card1.desc': '提供会谈间自助阅读材料与练习工具，支持将咨询所得应用于日常生活。',
+        'card2.cat': '播客',
+        'card2.title': '播客',
+        'card2.desc': '围绕心理健康与心理成长主题的访谈与讨论。',
+        'card3.cat': '研究',
+        'card3.title': '研究',
+        'card3.desc': '临床与学术研究相关的成果摘要与分享。',
+        'card4.cat': '简报',
+        'card4.title': '简报',
+        'card4.desc': '关于心理健康维护、自我关怀与压力管理的短文。',
+        'common.comingSoon': '敬请期待',
+        'contact.title': '联系方式',
+        'contact.desc': '如您拟预约咨询或需进一步了解服务信息，欢迎通过邮件联系。我将在两个工作日内予以回复。',
+        'contact.emailLabel': '电子邮箱',
+        'contact.locationLabel': '咨询方式',
+        'contact.locationDesc': '提供面对面咨询，以及电话、视频形式的线上咨询',
+        'form.name': '姓名',
+        'form.email': '电子邮箱',
+        'form.message': '留言内容',
+        'form.namePlaceholder': '请输入您的姓名',
+        'form.emailPlaceholder': '请输入您的邮箱',
+        'form.messagePlaceholder': '请简要说明您的咨询需求或问题',
+        'form.submit': '提交',
+        'form.sending': '发送中…',
+        'form.success': '感谢您的留言，已成功发送。我会尽快回复您。',
+        'form.error': '发送失败，请稍后重试，或直接发邮件至 therapist.shda@gmail.com。',
+        'footer.rights': '版权所有',
+      },
+    };
+
+    const LANG_KEY = 'site-lang';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+    const htmlRoot = document.documentElement;
+    const langBtn = document.getElementById('lang-btn');
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const formSubmit = document.getElementById('form-submit');
+    let formStatusType = '';
+
+    function showFormStatus(type, message) {
+      formStatusType = type;
+      if (!formStatus) return;
+      formStatus.textContent = message;
+      formStatus.className = 'text-sm ' + (type === 'success' ? 'text-success' : type === 'error' ? 'text-terracotta' : 'text-inkMuted');
+      formStatus.classList.remove('hidden');
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      htmlRoot.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+
+      const t = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (t[key] !== undefined) el.alt = t[key];
+      });
+
+      const heroQuote = document.getElementById('hero-quote');
+      const heroQuoteZh = document.getElementById('hero-quote-zh');
+      if (heroQuote) {
+        if (lang === 'en' && translations.en['hero.artQuote']) {
+          heroQuote.textContent = translations.en['hero.artQuote'];
+          heroQuote.classList.remove('hidden');
+        } else {
+          heroQuote.classList.add('hidden');
+        }
+      }
+      if (heroQuoteZh) {
+        if (lang === 'zh' && translations.zh['hero.artQuoteZh']) {
+          heroQuoteZh.textContent = translations.zh['hero.artQuoteZh'];
+          heroQuoteZh.classList.remove('hidden');
+        } else {
+          heroQuoteZh.classList.add('hidden');
+        }
+      }
+
+      document.title = t['meta.title'];
+      if (metaDescription) metaDescription.content = t['meta.description'];
+
+      langBtn.textContent = lang === 'en' ? '中文' : 'EN';
+      langBtn.setAttribute('aria-label', lang === 'en' ? t['nav.switchZh'] : t['nav.switchEn']);
+
+      if (formStatusType && formStatusType !== 'sending') {
+        const statusKey = formStatusType === 'success' ? 'form.success' : 'form.error';
+        showFormStatus(formStatusType, t[statusKey]);
+      }
+    }
+
+    langBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+    });
+
+    applyLanguage(currentLang);
+
+    document.querySelectorAll('.coming-soon-link').forEach((link) => {
+      link.addEventListener('click', (e) => e.preventDefault());
+    });
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = translations[currentLang];
+        formSubmit.disabled = true;
+        showFormStatus('sending', t['form.sending']);
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: new FormData(contactForm),
+          });
+          const data = await response.json();
+          if (data.success) {
+            contactForm.reset();
+            showFormStatus('success', t['form.success']);
+          } else {
+            showFormStatus('error', t['form.error']);
+          }
+        } catch {
+          showFormStatus('error', t['form.error']);
+        } finally {
+          formSubmit.disabled = false;
+        }
+      });
+    }
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
