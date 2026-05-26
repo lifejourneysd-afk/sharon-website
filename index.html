@@ -3,8 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shu (Sharon) Da — Psychotherapist. Compassionate, evidence-informed mental health care." />
+  <meta name="description" content="Shu (Sharon) Da is a Registered Psychotherapist (Qualifying) with CRPO, offering in-person psychotherapy in Midtown Toronto and virtual psychotherapy across Ontario for individuals, teens, and couples." />
   <title>Shu (Sharon) Da — Psychotherapist</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Shu (Sharon) Da",
+      "jobTitle": "Registered Psychotherapist (Qualifying)",
+      "description": "Registered Psychotherapist (Qualifying) with CRPO offering in-person psychotherapy in Midtown Toronto and virtual psychotherapy across Ontario.",
+      "email": "therapist.shda@gmail.com",
+      "areaServed": [
+        "Midtown Toronto",
+        "Ontario"
+      ],
+      "knowsLanguage": [
+        "English",
+        "Chinese"
+      ],
+      "memberOf": {
+        "@type": "Organization",
+        "name": "College of Registered Psychotherapists of Ontario (CRPO)"
+      }
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -41,11 +63,16 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     html[lang="zh"] body { font-family: "Noto Sans SC", "DM Sans", sans-serif; }
     html[lang="zh"] .font-display { font-family: "Noto Sans SC", "Cormorant Garamond", serif; font-weight: 500; }
+    .svc-offer-title { font-weight: 600; }
+    html[lang="zh"] .svc-offer-title { font-weight: 600; }
+    .about-prose strong { font-weight: 600; color: #5a5048; }
+    .about-prose em { font-style: italic; color: #6d6256; }
+    html[lang="zh"] .about-prose strong { font-weight: 600; color: #5a5048; }
     .font-display { letter-spacing: -0.01em; }
     .section-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; }
     html[lang="zh"] .section-eyebrow { text-transform: none; letter-spacing: 0.05em; }
@@ -86,13 +113,32 @@
     }
     .about-p2-cont { display: none; }
     html[lang="en"] .about-p2-cont { display: block; }
+    .project-card-link {
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #355c7d;
+      text-decoration: underline;
+      text-underline-offset: 0.14em;
+    }
+    .project-card-link:hover {
+      color: #27455e;
+    }
+    .coming-soon-link.project-card-link {
+      text-decoration: none;
+    }
+    .resource-links-en,
+    .resource-links-zh { display: none; }
+    html[lang="en"] .resource-links-en { display: flex; }
+    html[lang="zh-Hans"] .resource-links-zh,
+    html[lang="zh"] .resource-links-zh { display: flex; }
     @media (min-width: 1024px) {
       html[lang="en"] .about-media-row {
         grid-template-columns: 15rem 17.5rem minmax(16rem, 1.35fr);
       }
       html[lang="zh-Hans"] #about-video .about-video-slot,
       html[lang="zh"] #about-video .about-video-slot {
-        height: 18.75rem;
+        height: 20rem;
       }
     }
   </style>
@@ -156,11 +202,22 @@
         <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
           <div>
             <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.08] text-ink mb-7 lg:mb-9">
-              Shu <span class="text-inkMuted italic font-normal">(Sharon)</span> Da
+              Shu <span class="text-inkMuted italic font-normal">(Sharon)</span> Da<span data-i18n="hero.nameSuffix" class="text-2xl sm:text-3xl lg:text-4xl text-inkMuted font-normal"></span>
             </h1>
-            <p data-i18n="hero.intro" class="text-lg sm:text-xl text-inkMuted leading-relaxed mb-10 lg:mb-12 max-w-lg">
-              Creating a calm, confidential space where you can explore what matters — with warmth, clarity, and care grounded in evidence-based practice.
-            </p>
+            <ul class="space-y-3 text-lg sm:text-xl text-inkMuted leading-relaxed mb-10 lg:mb-12 max-w-xl">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 shrink-0 text-sageDark text-lg leading-none" aria-hidden="true">&#9734;</span>
+                <span data-i18n="hero.intro1">Registered with CRPO</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 shrink-0 text-sageDark text-lg leading-none" aria-hidden="true">&#9734;</span>
+                <span data-i18n="hero.intro2">Offering in-person psychotherapy in Midtown Toronto and virtual psychotherapy across Ontario for individuals, teens, and couples</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 shrink-0 text-sageDark text-lg leading-none" aria-hidden="true">&#9734;</span>
+                <span data-i18n="hero.intro3">Low cost therapy spots available, please inquire.</span>
+              </li>
+            </ul>
             <div class="flex flex-wrap gap-4 mb-14 lg:mb-16">
               <a href="#contact" data-i18n="hero.cta1" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta text-cream text-sm font-medium hover:bg-terracottaDark shadow-soft transition-all">
                 Book a consultation
@@ -178,12 +235,16 @@
                 <p data-i18n="hero.s1.desc" class="text-sm text-inkMuted">One-to-one therapy</p>
               </div>
               <div>
+                <p data-i18n="hero.s3.title" class="font-display text-xl text-terracotta mb-0.5">Teens</p>
+                <p data-i18n="hero.s3.desc" class="text-sm text-inkMuted">Adolescent therapy</p>
+              </div>
+              <div>
                 <p data-i18n="hero.s2.title" class="font-display text-xl text-terracotta mb-0.5">Couples</p>
                 <p data-i18n="hero.s2.desc" class="text-sm text-inkMuted">Relationship support</p>
               </div>
               <div>
-                <p data-i18n="hero.s3.title" class="font-display text-xl text-terracotta mb-0.5">Groups</p>
-                <p data-i18n="hero.s3.desc" class="text-sm text-inkMuted">Facilitated workshops</p>
+                <p data-i18n="hero.s4.title" class="font-display text-xl text-terracotta mb-0.5">Groups</p>
+                <p data-i18n="hero.s4.desc" class="text-sm text-inkMuted">Facilitated workshops</p>
               </div>
             </div>
           </div>
@@ -206,7 +267,7 @@
             <blockquote id="hero-quote" class="mt-7 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px] font-display text-sm sm:text-base text-inkMuted/90 leading-relaxed italic text-center lg:text-right whitespace-pre-line">“I celebrate myself, and sing myself,
 And what I assume you shall assume,
 For every atom belonging to me as good belongs to you.”</blockquote>
-            <blockquote id="hero-quote-zh" class="hidden mt-7 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px] font-display text-base text-inkMuted/90 leading-relaxed italic text-center lg:text-right">——“应无所住，而生其心。”</blockquote>
+            <blockquote id="hero-quote-zh" class="hidden mt-7 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[340px] font-display text-base text-inkMuted/90 leading-relaxed italic text-center lg:text-right">“应无所住，而生其心。”</blockquote>
           </figure>
         </div>
       </div>
@@ -239,6 +300,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
               </div>
               <figcaption data-i18n="about.credential" class="mt-3 w-[240px] text-center text-xs sm:text-sm text-inkMuted leading-snug whitespace-pre-line">
                 Registered Psychotherapist (Qualifying)
+                CRPO, Ontario
               </figcaption>
             </figure>
 
@@ -246,13 +308,13 @@ For every atom belonging to me as good belongs to you.”</blockquote>
             <aside class="flex flex-col gap-2 min-w-0 w-full lg:w-[17.5rem] lg:shrink-0 self-start">
               <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
                 <p class="mb-1 leading-none">
-                  <span class="font-display text-3xl text-sageDark">4</span>
-                  <span data-i18n="about.yearsInline" class="font-display text-lg text-terracotta ml-1">Years</span>
+                  <span class="font-display text-4xl sm:text-5xl text-sageDark">4</span>
+                  <span data-i18n="about.yearsInline" class="font-display text-xl sm:text-2xl text-terracotta ml-1">Years</span>
                 </p>
                 <p data-i18n="about.yearsSub" class="text-xs text-inkMuted leading-snug">Cross-cultural clinical experience</p>
               </div>
               <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
-                <p data-i18n="about.degree" class="font-display text-base text-ink mb-1 leading-snug">Master of Arts in Counselling Psychology</p>
+                <p data-i18n="about.degree" class="font-display text-lg sm:text-xl text-ink mb-1 leading-snug">Master of Arts in Counselling Psychology</p>
                 <p data-i18n="about.degreeSub" class="text-xs text-inkMuted">Clinical psychology</p>
               </div>
               <div class="soft-card px-4 py-3.5 rounded-xl transition-shadow duration-300">
@@ -267,45 +329,61 @@ For every atom belonging to me as good belongs to you.”</blockquote>
               </div>
             </aside>
 
-            <!-- Video: right of info cards — replace inner content when ready -->
-            <div id="about-video" class="hidden lg:block min-w-0 w-full" aria-label="Video placeholder">
-              <div class="about-video-slot w-full h-[240px] rounded-xl bg-cream/90 border border-dashed border-parchment/80 ring-1 ring-parchment/30 flex flex-col items-center justify-center gap-2 px-4 shadow-soft">
-                <span class="w-10 h-10 rounded-full bg-sand flex items-center justify-center text-sageDark" aria-hidden="true">
-                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <p data-i18n="about.videoPlaceholder" class="text-xs text-inkMuted text-center leading-snug">Video coming soon</p>
+            <!-- Video: right of info cards -->
+            <div id="about-video" class="hidden lg:block min-w-0 w-full" aria-label="Introduction video">
+              <div class="about-video-slot w-full h-[240px] rounded-xl overflow-hidden bg-cream ring-1 ring-parchment/30 shadow-soft">
+                <video
+                  data-about-video
+                  data-src-en="videos/intro-En.mp4"
+                  data-src-zh="videos/intro-zh.mp4"
+                  class="w-full h-full object-contain bg-cream"
+                  controls
+                  playsinline
+                  preload="metadata"
+                >
+                  <source src="videos/intro-En.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </div>
           </div>
 
           <!-- Video on mobile -->
-          <div id="about-video-mobile" class="lg:hidden about-video-slot w-full" aria-label="Video placeholder">
-            <div class="aspect-video rounded-xl bg-cream/90 border border-dashed border-parchment/80 ring-1 ring-parchment/30 flex flex-col items-center justify-center gap-2 px-4 shadow-soft">
-              <span class="w-10 h-10 rounded-full bg-sand flex items-center justify-center text-sageDark" aria-hidden="true">
-                <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-              <p data-i18n="about.videoPlaceholder" class="text-xs text-inkMuted text-center leading-snug">Video coming soon</p>
+          <div id="about-video-mobile" class="lg:hidden about-video-slot w-full" aria-label="Introduction video">
+            <div class="aspect-video rounded-xl overflow-hidden bg-cream ring-1 ring-parchment/30 shadow-soft">
+              <video
+                data-about-video
+                data-src-en="videos/intro-En.mp4"
+                data-src-zh="videos/intro-zh.mp4"
+                class="w-full h-full object-contain bg-cream"
+                controls
+                playsinline
+                preload="metadata"
+              >
+                <source src="videos/intro-En.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-x-12 xl:gap-x-14 lg:items-end lg:pt-1">
             <div class="about-prose text-inkMuted space-y-4 min-w-0">
-              <p data-i18n="about.p1">
-                As a bilingual therapist with cross-cultural clinical experience, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you're navigating stress, relationship challenges, health concerns, or questions of identity and belonging. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are tailored to your unique needs and goals, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.
+              <p data-i18n-html="about.p1">
+                As a bilingual therapist with <strong>cross-cultural clinical experience</strong>, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you're navigating stress, relationship challenges, health concerns, or questions of <em>identity and belonging</em>. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are <strong>tailored to your unique needs and goals</strong>, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.
               </p>
-              <p data-i18n="about.p2">
-                I worked as a counsellor in China for over 3 years, assisting clients coping with depression, anxiety, trauma, OCD, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of emotional pain, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.
+              <p data-i18n-html="about.p2">
+                I worked as a counsellor in China for over 3 years, assisting clients coping with <strong>depression, anxiety, trauma, and OCD</strong>, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of <em>emotional pain</em>, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.
               </p>
             </div>
 
             <div class="about-prose text-inkMuted space-y-4 min-w-0 pt-2 lg:pt-0 border-t border-parchment/50 lg:border-0">
-              <p data-i18n="about.p2continued" class="about-p2-cont">
-                I also have been counselling clients suffering from chronic diseases, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the connection between body and mind, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.
+              <p data-i18n-html="about.p2continued" class="about-p2-cont">
+                I also have been counselling clients suffering from <strong>chronic diseases</strong>, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the <em>connection between body and mind</em>, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.
               </p>
-              <p data-i18n="about.p3">
-                In the sessions, I would focus on getting to know you as a whole person—not just the difficulties you're facing. Clients describe me as warm, empathetic, and easy to talk to, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.
+              <p data-i18n-html="about.p3">
+                In the sessions, I would focus on getting to know you as a <strong>whole person</strong>—not just the difficulties you're facing. Clients describe me as <em>warm, empathetic, and easy to talk to</em>, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.
               </p>
-              <p data-i18n="about.p4">
+              <p data-i18n-html="about.p4">
                 In my spare time, I enjoy outdoor activities with friends, such as hiking and kayaking. I also like reading books and visiting museums.
               </p>
             </div>
@@ -321,25 +399,30 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           <p data-i18n="nav.services" class="section-eyebrow text-xs font-medium text-sageDark mb-5">Services</p>
           <h2 data-i18n="svc.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Services</h2>
           <p data-i18n="svc.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
-            Individual, couples, and group therapy — offered in person or by telehealth (phone or video). Sessions are confidential, collaborative, and tailored to your goals.
+            Psychotherapy for individuals, teens, and couples, plus group workshops — available in person in Midtown Toronto or virtually across Ontario. Sessions are confidential, collaborative, and tailored to your goals.
           </p>
         </div>
 
         <div class="mb-16 lg:mb-24">
           <h3 data-i18n="svc.types.title" class="font-display text-2xl sm:text-3xl font-medium text-ink mb-8">What I offer</h3>
-          <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
-              <h4 data-i18n="svc.individual.title" class="font-display text-xl text-terracotta mb-3">Individual therapy</h4>
+              <h4 data-i18n="svc.individual.title" class="svc-offer-title font-display text-xl font-semibold text-terracotta mb-3">Individual therapy</h4>
               <p data-i18n="svc.individual.desc" class="text-sm text-inkMuted leading-relaxed mb-4">One-to-one support for anxiety, depression, trauma, life transitions, burnout, and more.</p>
               <p data-i18n="svc.individual.meta" class="text-xs text-sageDark font-medium">50 minutes · In-person or telehealth</p>
             </div>
             <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
-              <h4 data-i18n="svc.couples.title" class="font-display text-xl text-terracotta mb-3">Couples therapy</h4>
-              <p data-i18n="svc.couples.desc" class="text-sm text-inkMuted leading-relaxed mb-4">A shared space to improve communication, rebuild trust, and navigate conflict together.</p>
-              <p data-i18n="svc.couples.meta" class="text-xs text-sageDark font-medium">60 minutes · In-person or telehealth</p>
+              <h4 data-i18n="svc.teens.title" class="svc-offer-title font-display text-xl font-semibold text-terracotta mb-3">Teens therapy</h4>
+              <p data-i18n="svc.teens.desc" class="text-sm text-inkMuted leading-relaxed mb-4">Support for adolescents navigating school stress, mood, identity, relationships, and family dynamics.</p>
+              <p data-i18n="svc.teens.meta" class="text-xs text-sageDark font-medium">50 minutes · In-person or telehealth</p>
             </div>
             <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
-              <h4 data-i18n="svc.groups.title" class="font-display text-xl text-terracotta mb-3">Group workshops</h4>
+              <h4 data-i18n="svc.couples.title" class="svc-offer-title font-display text-xl font-semibold text-terracotta mb-3">Couples therapy</h4>
+              <p data-i18n="svc.couples.desc" class="text-sm text-inkMuted leading-relaxed mb-4">A shared space to improve communication, rebuild trust, and navigate conflict together.</p>
+              <p data-i18n="svc.couples.meta" class="text-xs text-sageDark font-medium">50 minutes · In-person or telehealth</p>
+            </div>
+            <div class="soft-card p-7 sm:p-8 rounded-2xl transition-shadow duration-300">
+              <h4 data-i18n="svc.groups.title" class="svc-offer-title font-display text-xl font-semibold text-terracotta mb-3">Group workshops</h4>
               <p data-i18n="svc.groups.desc" class="text-sm text-inkMuted leading-relaxed mb-4">Facilitated groups on selected topics — a supportive setting to learn and connect with others.</p>
               <p data-i18n="svc.groups.meta" class="text-xs text-sageDark font-medium">Rates vary by project · Inquire for details</p>
             </div>
@@ -375,11 +458,11 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           </p>
           <div class="soft-card rounded-2xl overflow-hidden divide-y divide-parchment/50">
             <div class="flex items-center justify-between gap-4 px-6 py-5">
-              <span data-i18n="svc.rate.individual" class="text-sm text-ink">Individual session (50 minutes)</span>
+              <span data-i18n="svc.rate.individual" class="text-sm text-ink">Individual (Teens) session (50 minutes)</span>
               <span data-i18n="svc.rate.individual.price" class="font-display text-xl text-terracotta shrink-0">$160</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-6 py-5">
-              <span data-i18n="svc.rate.couples" class="text-sm text-ink">Couples session (60 minutes)</span>
+              <span data-i18n="svc.rate.couples" class="text-sm text-ink">Couples session (50 minutes)</span>
               <span data-i18n="svc.rate.couples.price" class="font-display text-xl text-terracotta shrink-0">$200</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-6 py-5">
@@ -404,6 +487,9 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           <p data-i18n="projects.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
             Resources, podcasts, research, and a newsletter — more coming as this site grows.
           </p>
+          <p data-i18n="projects.disclaimer" class="mt-4 text-sm text-inkMuted leading-relaxed">
+            These resources are shared for general educational purposes only and are not a substitute for psychotherapy, medical advice, diagnosis, or crisis support. Please use your judgment and seek professional or emergency support if needed.
+          </p>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-4xl">
@@ -412,28 +498,42 @@ For every atom belonging to me as good belongs to you.”</blockquote>
             <span data-i18n="card1.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Resources</span>
             <h3 data-i18n="card1.title" class="font-display text-xl text-ink mb-3">Resources</h3>
             <p data-i18n="card1.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Guides and tools to support you between sessions.</p>
-            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+            <div class="resource-links-en flex-col gap-2.5">
+              <a href="https://www.youtube.com/watch?v=cQakZvcr-co" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">RAIN of Self-Compassion</a>
+              <a href="https://www.youtube.com/watch?v=1nZEdqcGVzo&t=9s" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">Progressive Muscle Relaxation</a>
+            </div>
+            <div class="resource-links-zh flex-col gap-2.5">
+              <a href="https://www.youtube.com/watch?v=cQakZvcr-co" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">如何进行自我关怀</a>
+              <a href="https://www.youtube.com/watch?v=1nZEdqcGVzo&t=9s" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">渐进式肌肉放松方法</a>
+            </div>
           </article>
 
           <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
             <span data-i18n="card2.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Podcasts</span>
             <h3 data-i18n="card2.title" class="font-display text-xl text-ink mb-3">Podcasts</h3>
             <p data-i18n="card2.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Conversations on mental health and intentional living.</p>
-            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link project-card-link transition-colors">Coming soon</a>
           </article>
 
           <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
             <span data-i18n="card3.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Research</span>
             <h3 data-i18n="card3.title" class="font-display text-xl text-ink mb-3">Research</h3>
             <p data-i18n="card3.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Insights from ongoing clinical and academic work.</p>
-            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+            <div class="resource-links-en flex-col gap-2.5">
+              <a href="https://www.youtube.com/watch?v=iTefkqYQz8g&t=110s" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">How the body keeps the score on Trauma</a>
+              <a href="https://palousemindfulness.com/docs/understanding-stress.pdf" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">How to understand stress</a>
+            </div>
+            <div class="resource-links-zh flex-col gap-2.5">
+              <a href="https://www.youtube.com/watch?v=iTefkqYQz8g&t=110s" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">身体会记住那些创伤经历</a>
+              <a href="https://palousemindfulness.com/docs/understanding-stress.pdf" target="_blank" rel="noopener noreferrer" class="project-card-link transition-colors">如何理解压力</a>
+            </div>
           </article>
 
           <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
             <span data-i18n="card4.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Newsletter</span>
             <h3 data-i18n="card4.title" class="font-display text-xl text-ink mb-3">Newsletter</h3>
             <p data-i18n="card4.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Thoughtful notes on wellbeing, rest, and self-compassion.</p>
-            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link text-sm font-medium text-terracotta hover:text-sageDark transition-colors">Coming soon</a>
+            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link project-card-link transition-colors">Coming soon</a>
           </article>
 
         </div>
@@ -458,8 +558,8 @@ For every atom belonging to me as good belongs to you.”</blockquote>
               <p class="text-sm text-terracotta group-hover:text-sageDark transition-colors">therapist.shda@gmail.com</p>
             </a>
             <div class="soft-card p-6 rounded-2xl">
-              <p data-i18n="contact.locationLabel" class="text-sm font-medium text-ink mb-1">Location</p>
-              <p data-i18n="contact.locationDesc" class="text-sm text-inkMuted leading-relaxed">In-person &amp; telehealth (phone or video) sessions available</p>
+              <p data-i18n="contact.locationLabel" class="text-sm font-medium text-ink mb-1">Service area</p>
+              <p data-i18n="contact.locationDesc" class="text-sm text-inkMuted leading-relaxed">In-person psychotherapy in Midtown Toronto · Virtual sessions across Ontario</p>
             </div>
           </div>
 
@@ -503,7 +603,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
     const translations = {
       en: {
         'meta.title': 'Shu (Sharon) Da — Psychotherapist',
-        'meta.description': 'Shu (Sharon) Da — Psychotherapist. Compassionate, evidence-informed mental health care.',
+        'meta.description': 'Shu (Sharon) Da is a Registered Psychotherapist (Qualifying) with CRPO, offering in-person psychotherapy in Midtown Toronto and virtual psychotherapy across Ontario for individuals, teens, and couples.',
         'nav.about': 'About',
         'nav.services': 'Services',
         'nav.projects': 'Projects',
@@ -514,22 +614,33 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'nav.switchEn': 'Switch to English',
         'profile.alt': 'Portrait of Shu (Sharon) Da, psychotherapist',
         'hero.badge': 'Psychotherapist',
-        'hero.intro': 'Creating a calm, confidential space where you can explore what matters — with warmth, clarity, and care grounded in evidence-based practice.',
+        'hero.nameSuffix': ', M.A., RP(Q)',
+        'hero.intro1': 'Registered with CRPO',
+        'hero.intro2': 'Offering in-person psychotherapy in Midtown Toronto and virtual psychotherapy across Ontario for individuals, teens, and couples',
+        'hero.intro3': 'Low cost therapy spots available, please inquire.',
         'hero.cta1': 'Book a consultation',
         'hero.cta2': 'View services',
+        'hero.detail1.title': 'Professional registration',
+        'hero.detail1.desc': 'CRPO · Registered Psychotherapist (Qualifying)',
+        'hero.detail2.title': 'In-person area',
+        'hero.detail2.desc': 'Midtown Toronto',
+        'hero.detail3.title': 'Virtual care',
+        'hero.detail3.desc': 'Available across Ontario',
         'hero.s1.title': 'Individual',
         'hero.s1.desc': 'One-to-one therapy',
         'hero.s2.title': 'Couples',
         'hero.s2.desc': 'Relationship support',
-        'hero.s3.title': 'Groups',
-        'hero.s3.desc': 'Facilitated workshops',
+        'hero.s3.title': 'Teens',
+        'hero.s3.desc': 'Adolescent therapy',
+        'hero.s4.title': 'Groups',
+        'hero.s4.desc': 'Facilitated workshops',
         'about.title': 'About me',
-        'about.credential': 'Registered Psychotherapist (Qualifying)',
+        'about.credential': 'Registered Psychotherapist (Qualifying)\nCRPO, Ontario',
         'about.videoPlaceholder': 'Video coming soon',
-        'about.p1': 'As a bilingual therapist with cross-cultural clinical experience, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you\'re navigating stress, relationship challenges, health concerns, or questions of identity and belonging. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are tailored to your unique needs and goals, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.',
-        'about.p2': 'I worked as a counsellor in China for over 3 years, assisting clients coping with depression, anxiety, trauma, OCD, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of emotional pain, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.',
-        'about.p2continued': 'I also have been counselling clients suffering from chronic diseases, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the connection between body and mind, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.',
-        'about.p3': 'In the sessions, I would focus on getting to know you as a whole person—not just the difficulties you\'re facing. Clients describe me as warm, empathetic, and easy to talk to, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.',
+        'about.p1': 'As a bilingual therapist with <strong>cross-cultural clinical experience</strong>, I bring both personal and professional awareness to the ways culture, identity, and lived experiences shape who we are. I value and respect diversity, and I aim to meet you with cultural sensitivity and openness, whether you\'re navigating stress, relationship challenges, health concerns, or questions of <em>identity and belonging</em>. Drawing from approaches such as cognitive-behavioral therapy, solution-focused therapy, mindfulness, and attachment-based perspectives, sessions are <strong>tailored to your unique needs and goals</strong>, helping you uncover patterns, build coping strategies, and move toward meaningful change. I integrate various modalities in therapy to adapt to what feels most meaningful and helpful for each client.',
+        'about.p2': 'I worked as a counsellor in China for over 3 years, assisting clients coping with <strong>depression, anxiety, trauma, and OCD</strong>, and other difficult situations. Clients have achieved various goals with my assistance, including alleviation of <em>emotional pain</em>, enhanced relationships, improved self-confidence, as well as behavioural change and personal development.',
+        'about.p2continued': 'I also have been counselling clients suffering from <strong>chronic diseases</strong>, helping them navigate both the physical and emotional impact of illnesses. This has deepened my appreciation for the <em>connection between body and mind</em>, and I support clients in multiple ways to build resilience and self-compassion when facing ongoing health challenges.',
+        'about.p3': 'In the sessions, I would focus on getting to know you as a <strong>whole person</strong>—not just the difficulties you\'re facing. Clients describe me as <em>warm, empathetic, and easy to talk to</em>, and I hope you feel safe enough to bring your whole self into the conversations—the struggles, as well as the strengths and hopes you carry.',
         'about.p4': 'In my spare time, I enjoy outdoor activities with friends, such as hiking and kayaking. I also like reading books and visiting museums.',
         'hero.artQuote': '“I celebrate myself, and sing myself,\nAnd what I assume you shall assume,\nFor every atom belonging to me as good belongs to you.”',
         'about.yearsInline': 'Years',
@@ -543,13 +654,16 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'tag.relationships': 'Relationships',
         'tag.burnout': 'Burnout',
         'svc.title': 'Services',
-        'svc.desc': 'Individual, couples, and group therapy — offered in person or by telehealth (phone or video). Sessions are confidential, collaborative, and tailored to your goals.',
+        'svc.desc': 'Psychotherapy for individuals, teens, and couples, plus group workshops — available in person in Midtown Toronto or virtually across Ontario. Sessions are confidential, collaborative, and tailored to your goals.',
         'svc.types.title': 'What I offer',
         'svc.individual.title': 'Individual therapy',
         'svc.individual.desc': 'One-to-one support for anxiety, depression, trauma, life transitions, burnout, and more.',
         'svc.individual.meta': '50 minutes · In-person or telehealth',
         'svc.couples.title': 'Couples therapy',
         'svc.couples.desc': 'A shared space to improve communication, rebuild trust, and navigate conflict together.',
+        'svc.teens.title': 'Teens therapy',
+        'svc.teens.desc': 'Support for adolescents navigating school stress, mood, identity, relationships, and family dynamics.',
+        'svc.teens.meta': '50 minutes · In-person or telehealth',
         'svc.groups.title': 'Group workshops',
         'svc.groups.desc': 'Facilitated groups on selected topics — a supportive setting to learn and connect with others.',
         'svc.groups.meta': 'Rates vary by project · Inquire for details',
@@ -564,16 +678,17 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'svc.approach4.desc': 'Attuned to identity, language, migration, and the lived experience of navigating more than one culture.',
         'svc.rates.title': 'Rates',
         'svc.rates.note': 'Receipts are provided for insurance reimbursement where your plan allows. Please reach out to discuss fees or accessibility.',
-        'svc.rate.individual': 'Individual session (50 minutes)',
+        'svc.rate.individual': 'Individual (Teens) session (50 minutes)',
         'svc.rate.individual.price': '$160',
-        'svc.rate.couples': 'Couples session (60 minutes)',
+        'svc.rate.couples': 'Couples session (50 minutes)',
         'svc.rate.couples.price': '$200',
         'svc.rate.group': 'Group workshop',
         'svc.rate.group.price': 'Varies by project',
         'svc.rate.sliding': 'Sliding-scale spots may be available for those who qualify — please inquire via email or the contact form.',
-        'svc.couples.meta': '60 minutes · In-person or telehealth',
+        'svc.couples.meta': '50 minutes · In-person or telehealth',
         'projects.title': 'Projects',
         'projects.desc': 'Resources, podcasts, research, and a newsletter — more coming as this site grows.',
+        'projects.disclaimer': 'These resources are shared for general educational purposes only and are not a substitute for psychotherapy, medical advice, diagnosis, or crisis support. Please use your judgment and seek professional or emergency support if needed.',
         'card1.cat': 'Resources',
         'card1.title': 'Resources',
         'card1.desc': 'Guides and tools to support you between sessions.',
@@ -588,10 +703,12 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'card4.desc': 'Thoughtful notes on wellbeing, rest, and self-compassion.',
         'common.comingSoon': 'Coming soon',
         'contact.title': 'Get in touch',
-        'contact.desc': 'Whether you are ready to begin therapy or simply have a question, I would love to hear from you. I typically respond within two business days.',
+        'contact.desc': 'Whether you are ready to begin psychotherapy or simply have a question about fit, fees, or availability, I would love to hear from you. I typically respond within two business days.',
         'contact.emailLabel': 'Email',
-        'contact.locationLabel': 'Location',
-        'contact.locationDesc': 'In-person & telehealth (phone or video) sessions available',
+        'contact.locationLabel': 'Service area',
+        'contact.locationDesc': 'In-person psychotherapy in Midtown Toronto · Virtual sessions across Ontario',
+        'contact.regulatorLabel': 'Professional registration',
+        'contact.regulatorDesc': 'Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO)',
         'form.name': 'Name',
         'form.email': 'Email',
         'form.message': 'Message',
@@ -606,7 +723,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
       },
       zh: {
         'meta.title': 'Shu (Sharon) Da — 心理咨询师',
-        'meta.description': '注册心理咨询师 Shu (Sharon) Da，提供个体、伴侣及团体心理咨询服务，遵循保密原则，采用有循证依据的干预方法。',
+        'meta.description': 'Shu (Sharon) Da 为安省注册心理咨询师（督导执业），为安省范围内来访者提供线上心理咨询，也可在多伦多提供面对面心理咨询。',
         'nav.about': '关于',
         'nav.services': '服务',
         'nav.projects': '专业资源',
@@ -617,23 +734,34 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'nav.switchEn': 'English',
         'profile.alt': '心理咨询师 Shu (Sharon) Da 肖像',
         'hero.badge': '心理咨询师',
-        'hero.intro': '为您提供安全、保密的心理咨询环境，围绕您关注的问题开展有循证依据的心理工作。我以清晰、尊重、合作的方式与您共同推进咨询进程。',
+        'hero.nameSuffix': ', M.A., RP(Q)',
+        'hero.intro1': '安省注册心理咨询师（督导执业）',
+        'hero.intro2': '我为安省范围内来访者提供线上心理咨询，也可在多伦多进行面对面心理咨询',
+        'hero.intro3': '提供有限的低价咨询名额，请联系查询。',
         'hero.cta1': '预约咨询',
         'hero.cta2': '查看服务',
-        'hero.artQuoteZh': '——“应无所住，而生其心。”',
+        'hero.artQuoteZh': '“应无所住，而生其心。”',
+        'hero.detail1.title': '专业注册',
+        'hero.detail1.desc': 'CRPO 督导执业心理咨询师',
+        'hero.detail2.title': '面对面服务',
+        'hero.detail2.desc': '多伦多 Midtown 区域',
+        'hero.detail3.title': '线上服务',
+        'hero.detail3.desc': '安大略省范围内可预约',
         'hero.s1.title': '个体咨询',
         'hero.s1.desc': '一对一心理咨询',
         'hero.s2.title': '伴侣咨询',
         'hero.s2.desc': '伴侣/夫妻联合咨询',
-        'hero.s3.title': '团体辅导',
-        'hero.s3.desc': '结构化主题团体',
+        'hero.s3.title': '青少年咨询',
+        'hero.s3.desc': '青少年心理支持',
+        'hero.s4.title': '团体工作坊',
+        'hero.s4.desc': '结构化主题团体',
         'about.title': '关于我',
-        'about.credential': '注册心理咨询师\n(Qualifying, 督导执业）',
+        'about.credential': '注册心理咨询师（Qualifying）\nCRPO，安大略省',
         'about.videoPlaceholder': '视频即将上线',
-        'about.p1': '作为一名华人女性治疗师，拥有两个国家的实际临床工作经验，我关注文化背景、身份认同、成长经历及社会环境如何影响一个人的情绪、人际关系与自我体验。在咨询中，我致力于建立一个尊重、稳定而不带评判的空间，使来访者能够更自由地探索自身经验与内在困惑。',
-        'about.p2': '在中国从事心理咨询相关工作期间，我曾长期协助来访者面对抑郁、焦虑、双相、创伤、强迫症及其他心理困扰。同时，我也持续为慢性疾病患者提供心理支持，陪伴他们应对疾病所带来的情绪压力、身份变化与生活挑战。这些经历加深了我对身心连结的理解，也让我更加关注人在长期困境中的适应、韧性与自我关怀。',
-        'about.p3': '我的工作以关系与整合取向为基础，结合认知行为疗法（CBT）、正念、家庭内在系统（IFS）及创伤治疗的不同流派和方法。相比于机械地套用单一流派，我会根据来访者的需求、节奏与目标调整咨询方式，协助来访者逐步理解自身模式、提升情绪调节能力，从而在生活中产生更稳定而持续的改变。',
-        'about.p4': '在咨询过程中，我关注的不仅是症状或问题本身，也包括一个人如何理解自己、与他人建立关系，以及如何与自己的情绪和经历共处。真实、开放与治疗关系本身更具意义，希望通过心理咨询帮助来访者逐渐获得理解、整合与成长。',
+        'about.p1': '作为一名华人女性治疗师，拥有<strong>两个国家的实际临床工作经验</strong>，我关注文化背景、身份认同、成长经历及社会环境如何影响一个人的情绪、人际关系与自我体验。在咨询中，我致力于建立一个<em>尊重、稳定而不带评判</em>的空间，使来访者能够更自由地探索自身经验与内在困惑。',
+        'about.p2': '在中国从事心理咨询相关工作期间，我曾长期协助来访者面对<strong>抑郁、焦虑、双相、创伤、强迫症</strong>及其他心理困扰。同时，我也持续为<strong>慢性疾病</strong>患者提供心理支持，陪伴他们应对疾病所带来的情绪压力、身份变化与生活挑战。这些经历加深了我对<em>身心连结</em>的理解，也让我更加关注人在长期困境中的<strong>韧性与自我关怀</strong>。',
+        'about.p3': '我的工作以<strong>关系与整合取向</strong>为基础，结合认知行为疗法（CBT）、正念、家庭内在系统（IFS）及创伤治疗的不同流派和方法。相比于机械地套用单一流派，我会根据来访者的需求、节奏与目标调整咨询方式，协助来访者逐步理解自身模式、提升情绪调节能力，从而在生活中产生更<em>稳定而持续的改变</em>。',
+        'about.p4': '在咨询过程中，我关注的不仅是症状或问题本身，也包括一个人如何理解自己、与他人建立关系，以及如何与自己的情绪和经历共处。<em>真实、开放与治疗关系本身</em>更具意义，希望通过心理咨询帮助来访者逐渐获得<em>理解、整合与成长</em>。',
         'about.yearsInline': '年',
         'about.yearsSub': '跨文化临床经验',
         'about.degree': '咨询心理学专业硕士（MA）',
@@ -645,16 +773,19 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'tag.relationships': '人际关系',
         'tag.burnout': '职业倦怠',
         'svc.title': '服务',
-        'svc.desc': '提供个体、伴侣及团体心理咨询；可安排面对面咨询，或通过视频、电话进行线上咨询。咨询过程遵循保密原则，在共同商定的目标下开展工作。',
+        'svc.desc': '提供个体、青少年、伴侣心理咨询及团体工作坊；可在多伦多安排面对面咨询，或为安大略省范围内来访者提供线上咨询。咨询过程遵循保密原则，并在共同商定的目标下开展。',
         'svc.types.title': '服务项目',
         'svc.individual.title': '个体咨询',
         'svc.individual.desc': '针对焦虑、抑郁、创伤、重大生活事件、职业倦怠等议题，提供一对一心理咨询。',
         'svc.individual.meta': '50 分钟 · 面对面或线上',
         'svc.couples.title': '伴侣咨询',
         'svc.couples.desc': '面向伴侣/夫妻，围绕沟通、信任、冲突与亲密关系议题开展联合咨询。',
-        'svc.couples.meta': '60 分钟 · 面对面或线上',
-        'svc.groups.title': '团体辅导',
-        'svc.groups.desc': '围绕特定主题开展结构化团体辅导，在安全、尊重的氛围中促进学习与成员支持。',
+        'svc.couples.meta': '50 分钟 · 面对面或线上',
+        'svc.teens.title': '青少年咨询',
+        'svc.teens.desc': '面向青少年，围绕学业压力、情绪困扰、人际关系、家庭沟通与自我认同等议题提供支持。',
+        'svc.teens.meta': '50 分钟 · 面对面或线上',
+        'svc.groups.title': '团体工作坊',
+        'svc.groups.desc': '围绕特定主题开展结构化团体工作坊，在安全、尊重的氛围中促进学习与成员支持。',
         'svc.groups.meta': '费用按项目核定 · 详情请咨询',
         'svc.approaches.title': '理论取向与干预方法',
         'svc.approach1.title': 'CBT（整合 ACT、DBT）',
@@ -667,15 +798,16 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'svc.approach4.desc': '关注您在跨文化背景下的身份认同、语言体验、移民与多元文化适应等相关议题。',
         'svc.rates.title': '咨询费用',
         'svc.rates.note': '每次咨询结束后可提供缴费凭证（收据），供您按保险计划规定申请理赔（如适用）。如需了解费用安排或经济方面的考量，请与我沟通。',
-        'svc.rate.individual': '个体咨询（50 分钟）',
+        'svc.rate.individual': '个体（青少年）咨询（50 分钟）',
         'svc.rate.individual.price': '$160',
-        'svc.rate.couples': '伴侣咨询（60 分钟）',
+        'svc.rate.couples': '伴侣咨询（50 分钟）',
         'svc.rate.couples.price': '$200',
-        'svc.rate.group': '团体辅导',
+        'svc.rate.group': '团体工作坊',
         'svc.rate.group.price': '按项目核定',
         'svc.rate.sliding': '如符合条件可申请低价咨询名额，具体情况请通过电子邮件或填写联系表单。',
         'projects.title': '专业资源',
         'projects.desc': '本栏目将陆续发布专业资源、播客、研究与简报等内容，目前筹备中，敬请留意更新。',
+        'projects.disclaimer': '此处分享的资源旨在支持自我了解与学习，但不能替代心理咨询、医疗服务或危机干预。请根据自身情况选择使用，并在必要时寻求更多支持。',
         'card1.cat': '专业资源',
         'card1.title': '专业资源',
         'card1.desc': '提供会谈间自助阅读材料与练习工具，支持将咨询所得应用于日常生活。',
@@ -690,10 +822,12 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'card4.desc': '关于心理健康维护、自我关怀与压力管理的短文。',
         'common.comingSoon': '敬请期待',
         'contact.title': '联系方式',
-        'contact.desc': '如您拟预约咨询或需进一步了解服务信息，欢迎通过邮件联系。我将在两个工作日内予以回复。',
+        'contact.desc': '如您拟预约心理咨询，或希望进一步了解适配度、费用或可预约时间，欢迎通过邮件联系。我将在两个工作日内予以回复。',
         'contact.emailLabel': '电子邮箱',
-        'contact.locationLabel': '咨询方式',
-        'contact.locationDesc': '提供面对面咨询，以及电话、视频形式的线上咨询',
+        'contact.locationLabel': '服务区域',
+        'contact.locationDesc': '安省范围内均可提供线上咨询，多伦多可面对面咨询',
+        'contact.regulatorLabel': '专业注册',
+        'contact.regulatorDesc': '安大略省注册心理咨询师学院（CRPO）注册，督导执业（Registered Psychotherapist, Qualifying）',
         'form.name': '姓名',
         'form.email': '电子邮箱',
         'form.message': '留言内容',
@@ -714,6 +848,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
     const langBtn = document.getElementById('lang-btn');
     const metaDescription = document.querySelector('meta[name="description"]');
     const contactForm = document.getElementById('contact-form');
+    const aboutVideos = document.querySelectorAll('[data-about-video]');
     const formStatus = document.getElementById('form-status');
     const formSubmit = document.getElementById('form-submit');
     let formStatusType = '';
@@ -726,6 +861,17 @@ For every atom belonging to me as good belongs to you.”</blockquote>
       formStatus.classList.remove('hidden');
     }
 
+    function syncAboutVideos(lang) {
+      aboutVideos.forEach((video) => {
+        const nextSrc = lang === 'zh' ? video.dataset.srcZh : video.dataset.srcEn;
+        if (!nextSrc || video.dataset.activeSrc === nextSrc) return;
+        video.pause();
+        video.src = nextSrc;
+        video.dataset.activeSrc = nextSrc;
+        video.load();
+      });
+    }
+
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem(LANG_KEY, lang);
@@ -735,6 +881,10 @@ For every atom belonging to me as good belongs to you.”</blockquote>
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
         const key = el.getAttribute('data-i18n-placeholder');
@@ -767,6 +917,8 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           heroQuoteZh.classList.add('hidden');
         }
       }
+
+      syncAboutVideos(lang);
 
       document.title = t['meta.title'];
       if (metaDescription) metaDescription.content = t['meta.description'];
