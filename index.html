@@ -132,6 +132,31 @@
     html[lang="en"] .resource-links-en { display: flex; }
     html[lang="zh-Hans"] .resource-links-zh,
     html[lang="zh"] .resource-links-zh { display: flex; }
+    .faq-item {
+      border-bottom: 1px solid rgba(232, 223, 212, 0.7);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      margin-left: 1rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #a67c68;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+    }
     @media (min-width: 1024px) {
       html[lang="en"] .about-media-row {
         grid-template-columns: 15rem 17.5rem minmax(16rem, 1.35fr);
@@ -155,6 +180,7 @@
         <li><a href="#about" data-i18n="nav.about" class="hover:text-sageDark transition-colors">About</a></li>
         <li><a href="#services" data-i18n="nav.services" class="hover:text-sageDark transition-colors">Services</a></li>
         <li><a href="#projects" data-i18n="nav.projects" class="hover:text-sageDark transition-colors">Projects</a></li>
+        <li><a href="#faq" data-i18n="nav.faq" class="hover:text-sageDark transition-colors">FAQ</a></li>
         <li><a href="#contact" data-i18n="nav.contact" class="hover:text-sageDark transition-colors">Contact</a></li>
       </ul>
       <div class="flex items-center gap-3 ml-auto sm:ml-0">
@@ -179,6 +205,7 @@
         <li><a href="#about" data-i18n="nav.about" class="block py-1 hover:text-sageDark">About</a></li>
         <li><a href="#services" data-i18n="nav.services" class="block py-1 hover:text-sageDark">Services</a></li>
         <li><a href="#projects" data-i18n="nav.projects" class="block py-1 hover:text-sageDark">Projects</a></li>
+        <li><a href="#faq" data-i18n="nav.faq" class="block py-1 hover:text-sageDark">FAQ</a></li>
         <li><a href="#contact" data-i18n="nav.contact" class="block py-1 hover:text-sageDark">Contact</a></li>
       </ul>
     </div>
@@ -459,7 +486,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           <div class="soft-card rounded-2xl overflow-hidden divide-y divide-parchment/50">
             <div class="flex items-center justify-between gap-4 px-6 py-5">
               <span data-i18n="svc.rate.individual" class="text-sm text-ink">Individual (Teens) session (50 minutes)</span>
-              <span data-i18n="svc.rate.individual.price" class="font-display text-xl text-terracotta shrink-0">$160</span>
+              <span data-i18n="svc.rate.individual.price" class="font-display text-xl text-terracotta shrink-0">$140</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-6 py-5">
               <span data-i18n="svc.rate.couples" class="text-sm text-ink">Couples session (50 minutes)</span>
@@ -485,7 +512,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           <p data-i18n="nav.projects" class="section-eyebrow text-xs font-medium text-sageDark mb-5">Projects</p>
           <h2 data-i18n="projects.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Projects</h2>
           <p data-i18n="projects.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
-            Resources, podcasts, research, and a newsletter — more coming as this site grows.
+            Resources, research, and insights — more coming as this site grows.
           </p>
           <p data-i18n="projects.disclaimer" class="mt-4 text-sm text-inkMuted leading-relaxed">
             These resources are shared for general educational purposes only and are not a substitute for psychotherapy, medical advice, diagnosis, or crisis support. Please use your judgment and seek professional or emergency support if needed.
@@ -509,18 +536,6 @@ For every atom belonging to me as good belongs to you.”</blockquote>
           </article>
 
           <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
-            <span data-i18n="card4.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Insights</span>
-            <h3 data-i18n="card4.title" class="font-display text-xl text-ink mb-3">Insights</h3>
-            <p data-i18n="card4.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Thoughtful notes on counselling, wellbeing, and self-compassion.</p>
-            <div class="resource-links-en flex-col gap-2.5">
-              <a href="insights/when-your-body-no-longer-feels-like-home.html" class="project-card-link transition-colors">When Your Body No Longer Feels Like Home</a>
-            </div>
-            <div class="resource-links-zh flex-col gap-2.5">
-              <a href="insights/chuang-shang-yu-shi-quan.html" class="project-card-link transition-colors">创伤最深远的影响，不是痛苦，而是失权</a>
-            </div>
-          </article>
-
-          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
             <span data-i18n="card3.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Research</span>
             <h3 data-i18n="card3.title" class="font-display text-xl text-ink mb-3">Research</h3>
             <p data-i18n="card3.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Insights from ongoing clinical and academic work.</p>
@@ -534,13 +549,77 @@ For every atom belonging to me as good belongs to you.”</blockquote>
             </div>
           </article>
 
-          <article class="soft-card flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
-            <span data-i18n="card2.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Podcasts</span>
-            <h3 data-i18n="card2.title" class="font-display text-xl text-ink mb-3">Podcasts</h3>
-            <p data-i18n="card2.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Conversations on mental health and intentional living.</p>
-            <a href="#" data-i18n="common.comingSoon" class="coming-soon-link project-card-link transition-colors">Coming soon</a>
+          <article class="soft-card sm:col-span-2 flex flex-col rounded-2xl p-7 sm:p-8 transition-shadow duration-300">
+            <span data-i18n="card4.cat" class="section-eyebrow text-xs font-medium text-sageDark mb-3 block">Insights</span>
+            <h3 data-i18n="card4.title" class="font-display text-xl text-ink mb-3">Insights</h3>
+            <p data-i18n="card4.desc" class="text-sm text-inkMuted leading-relaxed flex-1 mb-5">Thoughtful notes on counselling, wellbeing, and self-compassion.</p>
+            <div class="resource-links-en flex-col sm:flex-row sm:flex-wrap gap-2.5">
+              <a href="insights/when-your-body-no-longer-feels-like-home.html" class="project-card-link transition-colors">When Your Body No Longer Feels Like Home</a>
+            </div>
+            <div class="resource-links-zh flex-col sm:flex-row sm:flex-wrap gap-2.5">
+              <a href="insights/chuang-shang-yu-shi-quan.html" class="project-card-link transition-colors">创伤最深远的影响，不是痛苦，而是失权</a>
+            </div>
           </article>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-28 sm:py-36 lg:py-44">
+      <div class="max-w-content mx-auto px-6 lg:px-10">
+        <div class="mb-14 lg:mb-20 max-w-xl">
+          <p data-i18n="nav.faq" class="section-eyebrow text-xs font-medium text-sageDark mb-5">FAQ</p>
+          <h2 data-i18n="faq.title" class="font-display text-4xl sm:text-5xl font-medium text-ink mb-6">Frequently asked questions</h2>
+          <p data-i18n="faq.desc" class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            A few common questions about the therapy process, fees, and what to expect.
+          </p>
+        </div>
+
+        <div class="max-w-3xl border-t border-parchment/70">
+          <details class="faq-item group py-5">
+            <summary class="font-display text-lg sm:text-xl text-ink pr-2">
+              <span data-i18n="faq.q1">What does the psychotherapy process look like?</span>
+            </summary>
+            <p data-i18n="faq.a1" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              We usually begin with an initial consultation to understand your concerns, history, and goals. From there, we meet regularly—typically once a week or every other week—and work collaboratively at a pace that feels manageable.
+            </p>
+            <p data-i18n="faq.a1b" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              Sessions may include talking through experiences, exploring patterns, practicing coping skills, and reflecting on what is changing between meetings.
+            </p>
+          </details>
+          <details class="faq-item group py-5">
+            <summary class="font-display text-lg sm:text-xl text-ink pr-2">
+              <span data-i18n="faq.q2">How long does therapy take to help?</span>
+            </summary>
+            <p data-i18n="faq.a2" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              It varies from person to person. Some people notice shifts within a few sessions; others benefit from longer-term work, especially with trauma, longstanding patterns, or complex life transitions. Together we review progress along the way and adjust the focus and length of therapy to fit your needs.
+            </p>
+          </details>
+          <details class="faq-item group py-5">
+            <summary class="font-display text-lg sm:text-xl text-ink pr-2">
+              <span data-i18n="faq.q3">Can you diagnose or prescribe medication?</span>
+            </summary>
+            <p data-i18n="faq.a3" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              As a Registered Psychotherapist (Qualifying), I do not diagnose mental health conditions or prescribe medication. Psychotherapy focuses on understanding your experiences, building coping strategies, and supporting meaningful change. If assessment, diagnosis, or medication may be helpful, I can discuss options and, with your consent, collaborate with your physician or other providers.
+            </p>
+          </details>
+          <details class="faq-item group py-5">
+            <summary class="font-display text-lg sm:text-xl text-ink pr-2">
+              <span data-i18n="faq.q4">Do you provide receipts for insurance?</span>
+            </summary>
+            <p data-i18n="faq.a4" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              Yes. Receipts are provided after each session for insurance reimbursement where your plan allows. Please check with your provider about coverage for psychotherapy services.
+            </p>
+          </details>
+          <details class="faq-item group py-5">
+            <summary class="font-display text-lg sm:text-xl text-ink pr-2">
+              <span data-i18n="faq.q5">Are sliding-scale or low-cost spots available?</span>
+            </summary>
+            <p data-i18n="faq.a5" class="mt-3 text-sm sm:text-base text-inkMuted leading-relaxed pr-8">
+              A limited number of low-cost spots may be available for those who qualify. Please inquire by email or through the contact form.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -558,6 +637,23 @@ For every atom belonging to me as good belongs to you.”</blockquote>
 
         <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
           <div class="lg:col-span-2 space-y-8">
+            <figure>
+              <div class="rounded-2xl overflow-hidden bg-sand shadow-photo ring-1 ring-parchment/50 aspect-[4/3]">
+                <img
+                  src="images/therapy-room.jpg"
+                  data-i18n-alt="contact.roomAlt"
+                  alt="In-person therapy room in Midtown Toronto"
+                  width="905"
+                  height="690"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption data-i18n="contact.roomCaption" class="mt-3 text-sm text-inkMuted leading-relaxed">
+                The consulting room for in-person sessions in Midtown Toronto
+              </figcaption>
+            </figure>
             <a href="mailto:therapist.shda@gmail.com" class="soft-card block p-6 rounded-2xl group transition-shadow duration-300">
               <p data-i18n="contact.emailLabel" class="text-sm font-medium text-ink mb-1 group-hover:text-terracotta transition-colors">Email</p>
               <p class="text-sm text-terracotta group-hover:text-sageDark transition-colors">therapist.shda@gmail.com</p>
@@ -612,6 +708,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'nav.about': 'About',
         'nav.services': 'Services',
         'nav.projects': 'Projects',
+        'nav.faq': 'FAQ',
         'nav.contact': 'Contact',
         'nav.cta': 'Get in touch',
         'nav.menuOpen': 'Open menu',
@@ -684,7 +781,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'svc.rates.title': 'Rates',
         'svc.rates.note': 'Receipts are provided for insurance reimbursement where your plan allows. Please reach out to discuss fees or accessibility.',
         'svc.rate.individual': 'Individual (Teens) session (50 minutes)',
-        'svc.rate.individual.price': '$160',
+        'svc.rate.individual.price': '$140',
         'svc.rate.couples': 'Couples session (50 minutes)',
         'svc.rate.couples.price': '$200',
         'svc.rate.group': 'Group workshop',
@@ -692,7 +789,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'svc.rate.sliding': 'Sliding-scale spots may be available for those who qualify — please inquire via email or the contact form.',
         'svc.couples.meta': '50 minutes · In-person or telehealth',
         'projects.title': 'Projects',
-        'projects.desc': 'Resources, podcasts, research, and insights — more coming as this site grows.',
+        'projects.desc': 'Resources, research, and insights — more coming as this site grows.',
         'projects.disclaimer': 'These resources are shared for general educational purposes only and are not a substitute for psychotherapy, medical advice, diagnosis, or crisis support. Please use your judgment and seek professional or emergency support if needed.',
         'card1.cat': 'Resources',
         'card1.title': 'Resources',
@@ -707,11 +804,26 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'card4.title': 'Insights',
         'card4.desc': 'Thoughtful notes on counselling, wellbeing, and self-compassion.',
         'common.comingSoon': 'Coming soon',
+        'faq.title': 'Frequently asked questions',
+        'faq.desc': 'A few common questions about the therapy process, fees, and what to expect.',
+        'faq.q1': 'What does the psychotherapy process look like?',
+        'faq.a1': 'We usually begin with an initial consultation to understand your concerns, history, and goals. From there, we meet regularly—typically once a week or every other week—and work collaboratively at a pace that feels manageable.',
+        'faq.a1b': 'Sessions may include talking through experiences, exploring patterns, practicing coping skills, and reflecting on what is changing between meetings.',
+        'faq.q2': 'How long does therapy take to help?',
+        'faq.a2': 'It varies from person to person. Some people notice shifts within a few sessions; others benefit from longer-term work, especially with trauma, longstanding patterns, or complex life transitions. Together we review progress along the way and adjust the focus and length of therapy to fit your needs.',
+        'faq.q3': 'Can you diagnose or prescribe medication?',
+        'faq.a3': 'As a Registered Psychotherapist (Qualifying), I do not diagnose mental health conditions or prescribe medication. Psychotherapy focuses on understanding your experiences, building coping strategies, and supporting meaningful change. If assessment, diagnosis, or medication may be helpful, I can discuss options and, with your consent, collaborate with your physician or other providers.',
+        'faq.q4': 'Do you provide receipts for insurance?',
+        'faq.a4': 'Yes. Receipts are provided after each session for insurance reimbursement where your plan allows. Please check with your provider about coverage for psychotherapy services.',
+        'faq.q5': 'Are sliding-scale or low-cost spots available?',
+        'faq.a5': 'A limited number of low-cost spots may be available for those who qualify. Please inquire by email or through the contact form.',
         'contact.title': 'Get in touch',
         'contact.desc': 'Whether you are ready to begin psychotherapy or simply have a question about fit, fees, or availability, I would love to hear from you. I typically respond within two business days.',
         'contact.emailLabel': 'Email',
         'contact.locationLabel': 'Service area',
         'contact.locationDesc': 'In-person psychotherapy in Midtown Toronto · Virtual sessions across Ontario',
+        'contact.roomAlt': 'In-person therapy room in Midtown Toronto',
+        'contact.roomCaption': 'The consulting room for in-person sessions in Midtown Toronto',
         'contact.regulatorLabel': 'Professional registration',
         'contact.regulatorDesc': 'Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO)',
         'form.name': 'Name',
@@ -732,6 +844,7 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'nav.about': '关于',
         'nav.services': '服务',
         'nav.projects': '专业资源',
+        'nav.faq': '常见问题',
         'nav.contact': '联系',
         'nav.cta': '预约咨询',
         'nav.menuOpen': '打开菜单',
@@ -804,14 +917,14 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'svc.rates.title': '咨询费用',
         'svc.rates.note': '每次咨询结束后可提供缴费凭证（收据），供您按保险计划规定申请理赔（如适用）。如需了解费用安排或经济方面的考量，请与我沟通。',
         'svc.rate.individual': '个体（青少年）咨询（50 分钟）',
-        'svc.rate.individual.price': '$160',
+        'svc.rate.individual.price': '$140',
         'svc.rate.couples': '伴侣咨询（50 分钟）',
         'svc.rate.couples.price': '$200',
         'svc.rate.group': '团体工作坊',
         'svc.rate.group.price': '按项目核定',
         'svc.rate.sliding': '如符合条件可申请低价咨询名额，具体情况请通过电子邮件或填写联系表单。',
         'projects.title': '专业资源',
-        'projects.desc': '本栏目将陆续发布专业资源、播客、研究与洞察等内容，目前筹备中，敬请留意更新。',
+        'projects.desc': '本栏目将陆续发布专业资源、研究与洞察等内容，目前筹备中，敬请留意更新。',
         'projects.disclaimer': '此处分享的资源旨在支持自我了解与学习，但不能替代心理咨询、医疗服务或危机干预。请根据自身情况选择使用，并在必要时寻求更多支持。',
         'card1.cat': '工具资源',
         'card1.title': '工具资源',
@@ -826,11 +939,26 @@ For every atom belonging to me as good belongs to you.”</blockquote>
         'card4.title': '洞察',
         'card4.desc': '心理学洞察，关于心理咨询中的洞见和心理知识科普。',
         'common.comingSoon': '敬请期待',
+        'faq.title': '常见问题',
+        'faq.desc': '关于咨询流程、费用与相关安排的常见疑问。',
+        'faq.q1': '心理咨询的流程是怎样的？',
+        'faq.a1': '通常会先进行一次 15–20 分钟左右的初步沟通（免费），了解你的困扰和经历，以及你对心理咨询的期待和目标等。之后如果你同意，则开始进行定期心理咨询，频率一般是每周一次（也可以商讨你希望的咨询频率）。咨询中会帮助你梳理经历、探索模式、练习应对的方法，也会回顾和总结咨询过程中的困难和变化。',
+        'faq.a1b': '咨询师通常不会直接给你针对现在问题给出解决方法，或者帮你做出选择等等，这些通常都是暂时性的，并不能真正帮助到你。心理咨询会做的是与你共同探索你的内心世界，帮助你更了解自己，在这个过程中给予你不带批判的聆听、共情、陪伴和适当的指引，从而实现个人的成长。在这个过程中，表面遇到的问题往往就迎刃而解了。',
+        'faq.q2': '心理咨询做多久能起效？',
+        'faq.a2': '因人而异。有人在几次会谈后就会感到变化；也有人需要更长期的工作，尤其是涉及创伤、长期模式或复杂生活转变时。我们会在过程中一起回顾进展，并根据你的需要调整咨询的重点与时长。',
+        'faq.q3': '是否可以诊断或开药？',
+        'faq.a3': '作为注册心理咨询师（督导执业），我不能做出精神疾病诊断，也不能开具药物。心理咨询侧重理解你的体验、建立应对策略，并支持有意义的改变。如果你需要进行诊断或者开药，请联系家庭医生或其他相关专业人士。',
+        'faq.q4': '是否提供保险报销收据？',
+        'faq.a4': '是的。每次咨询结束后可提供收据，供您按保险计划规定申请理赔（如适用）。建议事先向保险公司确认心理咨询相关保障范围。',
+        'faq.q5': '是否有低价咨询名额？',
+        'faq.a5': '提供有限的低价咨询名额，符合条件者可申请。欢迎通过电子邮件或联系表单咨询。',
         'contact.title': '联系方式',
         'contact.desc': '如您拟预约心理咨询，或希望进一步了解适配度、费用或可预约时间，欢迎通过邮件联系。我将在两个工作日内予以回复。',
         'contact.emailLabel': '电子邮箱',
         'contact.locationLabel': '服务区域',
         'contact.locationDesc': '安省范围内均可提供线上咨询，多伦多可面对面咨询',
+        'contact.roomAlt': '多伦多面对面心理咨询室',
+        'contact.roomCaption': '多伦多面对面咨询使用的咨询室',
         'contact.regulatorLabel': '专业注册',
         'contact.regulatorDesc': '安大略省注册心理咨询师学院（CRPO）注册，督导执业（Registered Psychotherapist, Qualifying）',
         'form.name': '姓名',
